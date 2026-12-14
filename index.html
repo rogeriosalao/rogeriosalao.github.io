@@ -141,6 +141,15 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .st.ok{background:#E7F6EC;color:#0A6B45}.st.warn{background:#FDE8E4;color:var(--red)}.st.here{background:var(--tint);color:#0A3D2E}.st.here .dot{width:8px;height:8px;margin-right:5px;box-shadow:none}.st.bell{background:#FFE033;color:#2E2400}
 .pv header{min-height:0!important;padding:14px 0 12px}.pv header h1{font-size:28px;margin-top:0}.pv header h1 br{display:none}.pv header h1 span::before{content:" "}.pv header .sub,.pv header .lab,.pv .bgv,.pv .demo{display:none}.pv header .seg{margin-top:10px}.pv header::before{background:#0B141A}.pv main{padding-top:10px}
 .st.ck{width:26px;height:26px;padding:0;justify-content:center;font-size:15px;background:#1DAA61;color:#fff}
+.dhb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cb .star{color:#F5B400;width:16px;height:16px}
+.r .who .star{width:14px;height:14px;color:#F5B400;vertical-align:-1px;margin-left:4px}
+.fbtn .star{color:#C9CFD3}.fbtn.on .star{color:#F5B400}
+.cll{list-style:none;margin:6px 0 0;padding:0}.cll li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #EEF0F1}
+.stb{border:0;background:transparent;min-height:36px;width:36px;padding:0;color:#C9CFD3;display:inline-grid;place-items:center}.stb:hover{background:transparent}.stb.on{color:#F5B400}.stb .star{width:26px;height:26px}
+.btn.io{width:44px;padding:0}
+.tabs .star{color:#F5B400;width:16px;height:16px}
+.mod textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;margin:6px 0 6px;resize:vertical;background:#fff;color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -153,7 +162,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 
 <script>
 {
-const KEY='rs-demo-2',NOW=700,RW='5532991434090',SL=[];for(let m=480;m<=1110;m+=30)SL.push(m);
+const KEY='rs-demo-3',NOW=700,RW='5532991434090',SL=[];for(let m=480;m<=1110;m+=30)SL.push(m);
 const today=new Date().toLocaleDateString('pt-BR');
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,6 +171,9 @@ const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 const IC='<svg class="ic wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>';
 const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYEOFF='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>';
+const STAR='<svg class="ic star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+const SITE='https://rogeriosalao.github.io/#cliente';
+const TPL={natal:'Fala, {nome}! Aqui é o Rogério. O fim de ano tá chegando e a agenda vai encher. Como você é cliente de casa, quis te avisar antes: já quer garantir seu horário? É só marcar aqui: '+SITE,promo:'Fala, {nome}! Aqui é o Rogério. Essa semana tem promoção pros clientes de casa: Corte + barba por R$ 45,00. Marca seu horário aqui: '+SITE,livre:'Fala, {nome}! Aqui é o Rogério. '};
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
@@ -187,7 +199,10 @@ function seed(){
   add(1,810,'Almoço',0,'bloqueado');add(1,840,'Rodrigo',0,'marcado');add(1,960,'Felipe',2,'marcado');
   const nm=['Gabriel','Renato','Samuel','Otávio','Wesley','Danilo','Murilo','Júnior','César','Alan'];let k=0;
   for(const d of [2,3,4,5,6])for(const h of [540,600,690,870,960,1050])if((d*7+h/30)%3)add(d,h,nm[k++%nm.length],k%3,'marcado');
-  return{day:today,sv,b,wait:[{id:99,n:'Fernando',w:'5532900000099',at:1}],me:null,pin:false,view:'c',cd:0,cs:0,pd:0,eye:false,uid:300};
+  const cl={},yrs=[2014,2016,2018,2019,2021,2023,2024,2025];let q=0;
+  for(const x of b){if(x.st==='bloqueado'||cl[x.w])continue;q++;cl[x.w]={n:x.n,vis:3+(q*7)%29,since:yrs[q%yrs.length],fiel:q%3===1}}
+  cl['5532900000099']={n:'Fernando',vis:2,since:2026,fiel:false};
+  return{day:today,sv,b,cl,wait:[{id:99,n:'Fernando',w:'5532900000099',at:1}],me:null,pin:false,view:'c',cd:0,cs:0,pd:0,eye:false,clf:true,sent:{},tk:'',mt:'',uid:300};
 }
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||S.day!==today)S=seed();
@@ -195,6 +210,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nid=()=>++S.uid;
 const at=(d,m)=>S.b.find(x=>x.d===d&&x.h===m&&x.st!=='cancelado');
 const free=(d,m)=>open(d)&&!at(d,m)&&(d>0||m>=NOW);
+const touch=(n,w)=>{if(!w||w.length<12)return;S.cl=S.cl||{};if(!S.cl[w])S.cl[w]={n,vis:0,since:dt(0).getFullYear(),fiel:false}};
+const fiel=w=>!!(S.cl&&S.cl[w]&&S.cl[w].fiel);
 const mine=()=>S.me&&S.b.find(x=>x.w===S.me.w&&x.st==='marcado');
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,3800)}
 function modal(h,cls){const b=$('#modb');b.className='box '+(cls||'');b.innerHTML=h;$('#mod').hidden=false;const f=b.querySelector('input,button');if(f)f.focus()}
@@ -251,12 +268,15 @@ function row(d,m){
   if(x.st==='bloqueado')return `<li class="r blk" data-a="bl" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="nm2">${LOCK}${esc(x.n)}</span><span></span></li>`;
   const soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch&&x.st==='marcado';
   const st=x.st==='atendido'?'<span class="st ok ck" aria-label="Atendido">✓</span>':x.st==='faltou'?'<span class="st warn">Faltou</span>':now?`<span class="st here">${DOT}Cortando</span>`:x.ch?`<span class="st here">${DOT}Chegou</span>`:soon?'<span class="st bell">Lembrar</span>':'<span></span>';
-  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b> <small>${esc(S.sv[x.s].n)}</small></span>${st}</li>`;
+  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} <small>${esc(S.sv[x.s].n)}</small></span>${st}</li>`;
 }
 function bsheet(x){
   const d=x.d,m=x.h,soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch;
   let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(S.sv[x.s].n)}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
+  const c=S.cl&&S.cl[x.w];
+  if(c)h+=`<p class="small" style="margin:4px 0 0">${c.fiel?'<b style="color:#B07D00">Cliente fiel</b> · ':''}Cliente desde ${c.since} · ${c.vis} cortes</p>`;
   if(x.ch&&x.st==='marcado')h+=`<span class="tag here">${DOT}Já chegou na barbearia</span>`;
+  if(c)h+=`<div class="row"><button class="fbtn${c.fiel?' on':''}" data-a="fiel" data-w="${x.w}" data-id="${x.id}">${STAR}${c.fiel?'Tirar selo de cliente fiel':'Marcar como cliente fiel'}</button></div>`;
   h+=`<div class="row"><a class="btn" href="${wa(x.w,`Fala, ${x.n}!`)}">${IC}Chamar no WhatsApp</a>`;
   if(soon&&x.st==='marcado')h+=`<a class="btn" href="${wa(x.w,`Fala, ${x.n}! Passando pra lembrar do seu horário hoje às ${hm(m)} no Rogério Salão. Confirma que vem? Se precisar cancelar, é só avisar.`)}">${IC}Enviar lembrete</a>`;
   h+='</div>';
@@ -271,10 +291,28 @@ function caixa(){
 <div class="lab lbl" style="margin-top:20px">Por serviço</div>${per.map(x=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(x.n)} · ${x.q}×</span><b>${brl(x.v)}</b></div><div class="bar" style="width:${x.v/mx*100}%"></div></div>`).join('')||'<p class="small">Nenhum atendimento ainda.</p>'}
 <p class="small">Na versão de verdade dá pra ver também a semana e o mês.</p>`;
 }
+function clSheet(){
+  const all=Object.entries(S.cl||{}).sort((a,b)=>b[1].vis-a[1].vis),f=all.filter(([,c])=>c.fiel),list=S.clf?f:all;
+  return `<div class="lab">Clientes</div><h3>Seus clientes</h3>
+<div class="row"><button class="pri" data-a="msg">${IC}Mandar mensagem pros fiéis (${f.length})</button></div>
+<div class="tabs" style="margin-top:14px"><button data-a="clf" data-v="1" aria-pressed="${!!S.clf}">${STAR}Fiéis (${f.length})</button><button data-a="clf" data-v="0" aria-pressed="${!S.clf}">Todos (${all.length})</button></div>
+<p class="small" style="margin:10px 0 0">Toque na estrela pra dar ou tirar o selo de cliente fiel.</p>
+<ul class="cll">${list.map(([w,c])=>`<li><button class="stb${c.fiel?' on':''}" data-a="fiel" data-w="${w}" data-r="cl" aria-label="${c.fiel?'Tirar':'Dar'} selo de cliente fiel: ${esc(c.n)}">${STAR}</button><div><b>${esc(c.n)}</b><div class="small">${c.vis} cortes · desde ${c.since}</div></div><a class="btn io" href="${wa(w,`Fala, ${c.n}!`)}" aria-label="WhatsApp de ${esc(c.n)}">${IC}</a></li>`).join('')||'<li class="small" style="display:block">Nenhum cliente fiel ainda. Toque em "Todos" e marque a estrela dos clientes de casa.</li>'}</ul>
+<div class="row"><button data-a="x">Fechar</button></div>`;
+}
+function msgSheet(){
+  const f=Object.entries(S.cl||{}).filter(([,c])=>c.fiel);S.sent=S.sent||{};
+  return `<div class="lab">Mensagem pros clientes fiéis</div><h3>O que você quer dizer?</h3>
+<div class="chips" style="margin:10px 0">${[['natal','Fim de ano'],['promo','Promoção'],['livre','Escrever do zero']].map(([k,t])=>`<button data-a="tpl" data-k="${k}" aria-pressed="${S.tk===k}">${t}</button>`).join('')}</div>
+<label>Mensagem<textarea id="mtx" rows="5">${esc(S.mt)}</textarea></label>
+<p class="small" style="margin:0">Onde está {nome}, entra o nome de cada cliente. Toque em <b>Enviar</b> em cada um: abre o WhatsApp com a mensagem pronta, é só apertar enviar.</p>
+<ul class="cll">${f.map(([w,c])=>`<li>${S.sent[w]?'<span class="st ok ck">✓</span>':`<span class="stb on">${STAR}</span>`}<div><b>${esc(c.n)}</b><div class="small">${S.sent[w]?'Enviada':'Ainda não enviada'}</div></div><a class="btn${S.sent[w]?'':' pri'}" data-a="snd" data-w="${w}" href="${wa(w,(S.mt||'').replace(/\{nome\}/g,c.n))}">${IC}Enviar</a></li>`).join('')}</ul>
+<div class="row"><button data-a="cpy">Copiar os números (pra criar um grupo)</button><button data-a="cls">Voltar</button></div>`;
+}
 function pan(){
   if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form><p class="small">Senha da demonstração: 1234</p></div>`;
   const d=S.pd;
-  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span>${d===0?encBtn():''}</div>`+
+  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb"><button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
     (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
     `<div class="res"><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
 }
@@ -304,7 +342,7 @@ document.addEventListener('click',e=>{
   case 'slok':
     shut();
     if(!free(S.cd,m)){toast('Esse horário acabou de ser pego. Escolha outro.');break}
-    S.b.push({id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()});S.wait=S.wait.filter(x=>x.w!==S.me.w);
+    S.b.push({id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()});touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);
     toast(`Horário marcado! Te esperamos ${dlabel(S.cd)} às ${hm(m)}.`);break;
   case 'x':shut();return;
   case 'mc':modal(`<h3>Cancelar seu horário?</h3><p>Ele volta a ficar livre pra outra pessoa.</p><div class="row"><button class="red" data-a="mcok">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
@@ -313,11 +351,20 @@ document.addEventListener('click',e=>{
   case 'wt':{const i=S.wait.findIndex(x=>x.w===S.me.w);if(i<0){S.wait.push({id:nid(),n:S.me.n,w:S.me.w,at:Date.now()});toast('Pronto! O Rogério já sabe que você está aqui.')}else S.wait.splice(i,1);break}
   case 'out':S.me=null;break;
   case 'ok':modal(`<h3>${esc(bk.n)} foi atendido</h3><p>Qual serviço foi feito?</p>${S.sv.map((s,i)=>`<button style="width:100%;margin-bottom:8px;justify-content:space-between" data-a="okv" data-id="${id}" data-i="${i}"><span>${esc(s.n)}</span><span>${brl(s.p)}</span></button>`).join('')}<button data-a="x" style="width:100%">Voltar</button>`);return;
-  case 'okv':bk.st='atendido';bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);break;
+  case 'okv':bk.st='atendido';if(S.cl&&S.cl[bk.w])S.cl[bk.w].vis++;bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);break;
   case 'ft':shut();bk.st='faltou';bk.ad=null;break;
   case 'cc':modal(`<h3>Cancelar o horário de ${esc(bk.n)}?</h3><p>O horário das ${hm(bk.h)} volta a ficar livre.</p><div class="row"><button class="red" data-a="ccok" data-id="${id}">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
   case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
   case 'rw':modal(bsheet(bk));return;
+  case 'cls':modal(clSheet());return;
+  case 'clf':S.clf=t.dataset.v==='1';save();modal(clSheet());return;
+  case 'fiel':{const c=S.cl[t.dataset.w];if(c){c.fiel=!c.fiel;toast(c.fiel?`${c.n} agora é cliente fiel ⭐`:`Selo tirado de ${c.n}.`)}draw();modal(t.dataset.r==='cl'?clSheet():bsheet(bk));return}
+  case 'msg':if(!S.mt){S.tk='natal';S.mt=TPL.natal}modal(msgSheet());return;
+  case 'tpl':S.tk=t.dataset.k;S.mt=TPL[S.tk];save();modal(msgSheet());return;
+  case 'snd':S.sent[t.dataset.w]=true;save();setTimeout(()=>modal(msgSheet()),500);return;
+  case 'cpy':{const ns=Object.entries(S.cl).filter(([,c])=>c.fiel).map(([w,c])=>`${c.n}: +${w}`).join('\n');
+    const fb=()=>modal(`<h3>Números dos clientes fiéis</h3><p class="small">Selecione e copie:</p><textarea rows="8" readonly>${esc(ns)}</textarea><div class="row"><button data-a="msg">Voltar</button></div>`);
+    try{navigator.clipboard.writeText(ns).then(()=>toast('Números copiados! Cole no WhatsApp pra criar o grupo.'),fb)}catch(e){fb()}return}
   case 'bl':modal(`<div class="lab">${cap(dlabel(bk.d))} · ${hm(bk.h)}</div><h3>Horário bloqueado</h3><p>${esc(bk.n)}</p><div class="row"><button class="pri" data-a="lb" data-id="${bk.id}">Liberar horário</button><button data-a="x">Fechar</button></div>`);return;
   case 'lv':modal(`<h3>${hm(m)} · ${dlabel(d)}</h3><p>Esse horário está livre. O que você quer fazer?</p><div class="row"><button class="pri" data-a="nw" data-d="${d}" data-m="${m}">Marcar um cliente</button><button data-a="bk" data-d="${d}" data-m="${m}">Bloquear horário</button></div><div class="row"><button data-a="x">Voltar</button></div>`);return;
   case 'bk':shut();S.b.push({id:nid(),d,h:m,n:'Bloqueado',w:'',s:0,st:'bloqueado',v:0,at:0});break;
@@ -334,6 +381,7 @@ document.addEventListener('click',e=>{
   }
   draw();
 });
+document.addEventListener('input',e=>{if(e.target.id!=='mtx')return;S.mt=e.target.value;save();document.querySelectorAll('[data-a=snd]').forEach(a=>{const c=S.cl[a.dataset.w];if(c)a.href=wa(a.dataset.w,S.mt.replace(/\{nome\}/g,c.n))})});
 document.addEventListener('change',e=>{
   if(e.target.dataset.a!=='ad')return;const b=mine();if(!b)return;
   b.ad=e.target.value===''?null:+e.target.value;draw();
@@ -343,7 +391,7 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
   if(f.id==='reg'){const w=v('w').replace(/\D/g,'');if(w.length<10){toast('Confira o WhatsApp com DDD.');return}S.me={n:v('n'),w:'55'+w}}
   else if(f.id==='pin'){if(v('p')!=='1234'){toast('Senha errada. Na demonstração é 1234.');return}S.pin=true}
-  else if(f.id==='nwf'){S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.')}
+  else if(f.id==='nwf'){touch(v('n'),'55'+v('w').replace(/\D/g,''));S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.')}
   draw();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='Enter'&&e.target.matches('li[data-a]'))e.target.click()});
