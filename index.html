@@ -53,10 +53,10 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .seg{display:flex;border:1px solid #2A3942;border-radius:999px;background:rgba(11,20,26,.6);padding:4px;margin-top:24px;gap:4px}
 .seg button{flex:1;border:0;border-radius:999px;padding:8px;background:transparent;font-weight:700;font-size:15px;color:#AEBAC1}
 .seg button[aria-pressed=true]{background:#25D366;color:#0B141A}
-.demo{background:#FFEECD;color:#54656F;font-size:14px;padding:10px 0}
+.demo{background:#FFF176;color:#3D3500;font-size:14px;padding:10px 0}
 .demo b{color:#111B21}
 </style>
-<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><div class="lab">Barbearia</div><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
+<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
 <div class="seg" role="group" aria-label="Escolher tela"><button data-a="view" data-v="c" aria-pressed="true">App do cliente</button><button data-a="view" data-v="p" aria-pressed="false">Painel do Rogério</button></div></div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
@@ -108,8 +108,8 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .ok{background:#E7F6EC;color:#0A6B45}
 .warn{background:#FDE8E4;color:var(--red)}
 .here{background:var(--tint);color:#0A3D2E}
-.rem{background:#FFF6E0;border-radius:10px;padding:10px 12px;margin-top:8px}
-.rem .al{color:#8A5A00;font-weight:600;font-size:14px}
+.rem{background:#FFF59D;border-radius:10px;padding:10px 12px;margin-top:8px}
+.rem .al{color:#4A3B00;font-weight:600;font-size:14px}
 .wa{color:var(--green)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(37,211,102,.25);margin-right:8px;vertical-align:middle;flex:none}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 4px}
@@ -138,7 +138,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .r.blk .nm2{color:var(--mute);display:flex;align-items:center;gap:6px;font-size:14px}
 .r.now{background:#F0FBF3}.r.now .t{color:var(--gt)}
 .st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap}
-.st.ok{background:#E7F6EC;color:#0A6B45}.st.warn{background:#FDE8E4;color:var(--red)}.st.here{background:var(--tint);color:#0A3D2E}.st.here .dot{width:8px;height:8px;margin-right:5px;box-shadow:none}.st.bell{background:#FFF1C9;color:#7A5200}
+.st.ok{background:#E7F6EC;color:#0A6B45}.st.warn{background:#FDE8E4;color:var(--red)}.st.here{background:var(--tint);color:#0A3D2E}.st.here .dot{width:8px;height:8px;margin-right:5px;box-shadow:none}.st.bell{background:#FFE033;color:#2E2400}
 .pv header{min-height:0!important;padding:14px 0 12px}.pv header h1{font-size:28px;margin-top:0}.pv header h1 br{display:none}.pv header h1 span::before{content:" "}.pv header .sub,.pv header .lab,.pv .bgv,.pv .demo{display:none}.pv header .seg{margin-top:10px}.pv header::before{background:#0B141A}.pv main{padding-top:10px}
 .st.ck{width:26px;height:26px;padding:0;justify-content:center;font-size:15px;background:#1DAA61;color:#fff}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
