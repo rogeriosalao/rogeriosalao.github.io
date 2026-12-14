@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rogério Salão</title>
+<meta name="claude:search" content="Demonstração interativa de um app de agendamento para barbearia, com a tela do cliente e o painel do barbeiro. O cliente se cadastra com nome e WhatsApp, escolhe serviço e horário livre de hoje ou amanhã, pede para adiantar ou entra na fila de espera. O painel mostra a agenda do dia, lembretes, encaixes e o caixa do dia. Funciona de terça a domingo. Visual inspirado no WhatsApp: topo escuro com vídeo, fundo bege claro, cartões brancos, cantos arredondados e verde de destaque.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B141A">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rogério Salão">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EFEAE2;--card:#FFFFFF;--hov:#F0F2F5;--ink:#111B21;--mute:#667781;--line:#D1D7DB;--gold:#008069;--on:#16100C;--green:#25D366;--gd:#008069;--tint:#D9FDD3;--red:#C0392B;--bsd:'Big Shoulders Display',Impact,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sys);overflow-x:clip}
+h1{font-family:var(--bsd);font-weight:800;text-transform:uppercase;line-height:1;margin:0}
+h2,h3{font-family:var(--sys);font-weight:700;line-height:1.15;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button,.btn{cursor:pointer;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:10px 18px;font-weight:600;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.2}
+button:hover,.btn:hover{background:var(--hov)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.pri,.btn.pri{background:var(--gd);border-color:var(--gd);color:#fff;padding:12px 22px}
+.pri:hover,.btn.pri:hover{background:#006E5A}
+.pri .wa{color:#fff}
+.out{border-color:var(--gd);color:var(--gd)}.out:hover{background:var(--tint)}
+.dan{color:var(--red)}
+.red{background:var(--red);border-color:var(--red);color:#fff}
+a{color:var(--gd)}
+.wrap{max-width:760px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+.small{font-size:14px;color:var(--mute)}
+.lab{font-size:14px;font-weight:600;color:var(--gd);display:flex;align-items:center;gap:10px}
+.ic{width:18px;height:18px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;isolation:isolate;color:#E9EDEF;padding:48px 0 24px;min-height:clamp(440px,64vh,640px);display:flex;align-items:flex-end;background:#0B141A}
+.bgv{position:absolute;z-index:-2;top:0;right:0;height:100%;width:max(34vw,360px);object-fit:cover;object-position:center 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);opacity:0;transition:opacity 1.4s ease}
+.bgv.on{opacity:1}.bgv.b2{object-position:64% center}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0B141A 0%,#0B141A 57%,rgba(11,20,26,.55) 68%,rgba(11,20,26,0) 86%)}
+header>.wrap{width:100%}
+@media(max-width:640px){header{min-height:620px}.bgv{width:100%;object-position:center 30%;-webkit-mask-image:none;mask-image:none}.bgv.b2{object-position:60% center}header::before{background:linear-gradient(0deg,#0B141A 34%,rgba(11,20,26,.65) 62%,rgba(11,20,26,.1))}}
+header h1{font-size:clamp(60px,12vw,96px);line-height:.9;margin-top:16px}
+header h1 span{color:#25D366}
+header .lab{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#25D366}header .lab::before{content:"";width:32px;height:1px;background:#25D366}
+header .sub{font-size:18px;opacity:.8;margin-top:14px}
+.seg{display:flex;border:1px solid #2A3942;border-radius:999px;background:rgba(11,20,26,.6);padding:4px;margin-top:24px;gap:4px}
+.seg button{flex:1;border:0;border-radius:999px;padding:8px;background:transparent;font-weight:700;font-size:15px;color:#AEBAC1}
+.seg button[aria-pressed=true]{background:#25D366;color:#0B141A}
+.demo{background:#FFEECD;color:#54656F;font-size:14px;padding:10px 0}
+.demo b{color:#111B21}
+</style>
+<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="auto" aria-hidden="true"></video><div class="wrap"><div class="lab">Barbearia</div><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
+<div class="seg" role="group" aria-label="Escolher tela"><button data-a="view" data-v="c" aria-pressed="true">App do cliente</button><button data-a="view" data-v="p" aria-pressed="false">Painel do Rogério</button></div></div></header>
+<div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
+
+<style>
+main{padding:16px 0 32px}
+.card{background:var(--card);border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(11,20,26,.1)}
+.hi{font-size:30px;margin:2px 0 4px}
+.lbl{margin:28px 0 10px}
+.chips,.dchips{display:flex;gap:8px}
+.chips{flex-wrap:wrap}
+.dchips{overflow-x:auto;margin-top:10px;padding-bottom:4px}.dchips button{flex:none}
+.chips button,.dchips button,.tabs button{border-radius:999px;background:#fff;border:1px solid var(--line);padding:8px 16px;min-height:42px;gap:8px;font-weight:600}
+.chips .p{color:var(--gd);font-weight:700}
+.chips button[aria-pressed=true],.dchips button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--tint);border-color:#A7E8B5;color:#0A3D2E}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.grid button{flex-direction:column;gap:4px;min-height:70px;padding:8px 4px;border-radius:12px;background:#fff;border:2px solid #9DE3B0;color:var(--ink)}
+.grid .hr{font-weight:700;font-size:22px;line-height:1}
+.grid .st{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;color:var(--gd)}
+.grid .st .dot{width:8px;height:8px;margin:0;box-shadow:none}
+.grid button:not(.off):hover{background:var(--tint)}
+.grid .off,.grid .off:hover{background:#E9EDEF;border:2px solid transparent;color:#8696A0;cursor:default}
+.grid .off .hr{font-weight:600}.grid .off .st{color:#8696A0}
+.lock{width:12px;height:12px}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin:-2px 0 12px}
+.leg span{display:flex;align-items:center;gap:6px}
+.mine{border-left:4px solid var(--green)}
+.big{font-size:46px;font-weight:700;line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.offer{background:var(--tint);color:#0A3D2E}
+.offer b{font-size:20px}
+.offer button{background:var(--gd);color:#fff;border-color:var(--gd)}
+.info p{margin:4px 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 14px}.duo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
+label{display:block;font-weight:600}
+form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin:6px 0 12px;font-weight:400}
+.ag{list-style:none;margin:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(11,20,26,.1)}
+.ag li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-bottom:1px solid #E9EDEF;align-items:start}
+.ag li:last-child{border-bottom:0}
+.av{width:46px;height:46px;border-radius:50%;background:#DFE5E7;color:#54656F;display:grid;place-items:center;font-weight:700;font-size:19px}
+.av.free{background:transparent;border:1.5px dashed #D1D7DB}
+.av .lock{width:18px;height:18px}
+.ag .t{font-size:13px;font-weight:600;color:var(--mute);padding-top:4px}
+.ag .t.now{color:var(--gd)}
+.ag .nm{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ag .past{opacity:.55}
+.ag .sv{color:var(--mute);font-size:15px}
+.tag{display:inline-flex;align-items:center;font-size:13px;padding:3px 10px;border-radius:999px;background:#F0F2F5;color:var(--mute);margin:6px 6px 0 0}
+.ok{background:#E7F6EC;color:#0A6B45}
+.warn{background:#FDE8E4;color:var(--red)}
+.here{background:var(--tint);color:#0A3D2E}
+.rem{background:#FFF6E0;border-radius:10px;padding:10px 12px;margin-top:8px}
+.rem .al{color:#8A5A00;font-weight:600;font-size:14px}
+.wa{color:var(--green)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(37,211,102,.25);margin-right:8px;vertical-align:middle;flex:none}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 4px}
+.side{min-height:40px;padding:6px 14px;font-size:14px}
+.side b{background:var(--green);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;padding:0 6px}
+.lv{min-height:38px;padding:6px 14px;border-style:dashed;color:var(--mute);font-size:14px;background:transparent}
+.res{margin-top:28px;padding-top:10px;border-top:1px solid var(--line)}
+.eyeb{border:0;background:transparent;color:var(--mute);font-size:14px;padding:6px 4px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat div{background:#fff;border-radius:12px;padding:14px;color:var(--mute);font-size:14px;box-shadow:0 1px 2px rgba(11,20,26,.1)}
+.stat b{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1.2;margin-top:2px}
+.bar{height:8px;background:var(--green);border-radius:4px;margin-top:6px}
+.mod{position:fixed;inset:0;background:rgba(11,20,26,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
+.mod[hidden]{display:none}
+.mod .box{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.mod h3{font-size:24px;margin-bottom:6px}
+.box.beige{background:#F7F8FA}
+.beige .dk{background:var(--gd);color:#fff;border-color:var(--gd)}
+.el{list-style:none;margin:0;padding:0}.el li{padding:12px 0;border-bottom:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#toast[hidden]{display:none}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer class="wrap small" style="padding-bottom:40px">Protótipo do app do Rogério Salão. Nesta demonstração os dados ficam só neste navegador.
+<div class="row"><button class="ghost" data-a="rs">Recomeçar demonstração</button></div></footer>
+<div class="mod" id="mod" hidden><div class="box" id="modb" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const KEY='rs-demo-2',NOW=700,RW='5532991434090',SL=[];for(let m=480;m<=1110;m+=30)SL.push(m);
+const today=new Date().toLocaleDateString('pt-BR');
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+const IC='<svg class="ic wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>';
+const DOT='<i class="dot" aria-hidden="true"></i>';
+const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
+const OFF=new Date().getDay()===1?1:0;
+const dt=d=>{const x=new Date();x.setDate(x.getDate()+d+OFF);return x};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const dayName=d=>dt(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const dlabel=d=>d===0?'hoje':d===1?'amanhã':dt(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric'});
+const dshort=d=>cap(dt(d).toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))+' '+dt(d).getDate();
+const open=d=>dt(d).getDay()!==1;
+const LATER=[2,3,4,5,6].filter(open);
+const FECH='<div class="card" style="text-align:center"><div class="lab" style="justify-content:center">Fechado</div><p style="margin:8px 0 0">Às segundas-feiras o salão não abre. Escolha outro dia.</p></div>';
+
+function seed(){
+  const sv=[['Corte',35],['Barba',25],['Corte + barba',55],['Pezinho',15],['Sobrancelha',10]].map(([n,p])=>({n,p}));
+  const b=[];let i=1;
+  const add=(d,h,n,s,st,x={})=>{b.push({id:i,d,h,n,w:'55329000000'+String(i).padStart(2,'0'),s,st,v:st==='atendido'?sv[s].p:0,at:i,...x});i++};
+  add(0,480,'Antônio',0,'atendido');add(0,510,'Lucas',2,'atendido');add(0,570,'Rafael',1,'atendido');add(0,600,'Bruno',0,'faltou');
+  add(0,630,'Gustavo',0,'atendido');add(0,660,'Henrique',3,'atendido');add(0,690,'Pedro',2,'marcado',{ch:true});add(0,720,'Paulo',0,'marcado');
+  add(0,750,'Igor',0,'marcado',{ch:true});add(0,780,'Almoço',0,'bloqueado');add(0,810,'Almoço',0,'bloqueado');add(0,840,'Marcos',2,'marcado');
+  add(0,900,'Thiago',0,'marcado',{ad:840});add(0,960,'Diego',1,'marcado',{ad:780});add(0,1020,'André',0,'marcado');add(0,1080,'Vinícius',2,'marcado');
+  add(1,480,'Leandro',0,'marcado');add(1,540,'Mateus',2,'marcado');add(1,600,'Caio',1,'marcado');add(1,780,'Almoço',0,'bloqueado');
+  add(1,810,'Almoço',0,'bloqueado');add(1,840,'Rodrigo',0,'marcado');add(1,960,'Felipe',2,'marcado');
+  const nm=['Gabriel','Renato','Samuel','Otávio','Wesley','Danilo','Murilo','Júnior','César','Alan'];let k=0;
+  for(const d of [2,3,4,5,6])for(const h of [540,600,690,870,960,1050])if((d*7+h/30)%3)add(d,h,nm[k++%nm.length],k%3,'marcado');
+  return{day:today,sv,b,wait:[{id:99,n:'Fernando',w:'5532900000099',at:1}],me:null,pin:false,view:'c',cd:0,cs:0,pd:0,eye:false,uid:300};
+}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.day!==today)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const nid=()=>++S.uid;
+const at=(d,m)=>S.b.find(x=>x.d===d&&x.h===m&&x.st!=='cancelado');
+const free=(d,m)=>open(d)&&!at(d,m)&&(d>0||m>=NOW);
+const mine=()=>S.me&&S.b.find(x=>x.w===S.me.w&&x.st==='marcado');
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,3800)}
+function modal(h,cls){const b=$('#modb');b.className='box '+(cls||'');b.innerHTML=h;$('#mod').hidden=false;const f=b.querySelector('input,button');if(f)f.focus()}
+const shut=()=>{$('#mod').hidden=true};
+
+function info(){return `<div class="card info"><div class="lab" style="margin-bottom:6px">Visite</div><h3 style="font-size:24px;margin-bottom:12px">Rogério Salão</h3><div class="duo"><img src="ferramentas.jpg" width="640" height="640" alt="Navalha, pincel de barbear, tesoura e pente sobre bancada de madeira" loading="lazy"><img src="degrade.jpg" width="640" height="640" alt="Barbeiro fazendo o acabamento de um degradê na nuca do cliente" loading="lazy"></div>
+<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>
+<div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,'Olá, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
+
+function days(sel,a,ao){
+  return `<div class="tabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}</button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">${a==='cd'?'Outro dia':'Próximos dias'}</button></div>`+
+  (sel>=2?`<div class="dchips">${LATER.map(d=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${dshort(d)}</button>`).join('')}</div>`:'');
+}
+
+function cli(){
+  if(!S.me)return `<div class="card"><h2 class="hi">Bem-vindo!</h2><p>Pra marcar seu horário, é só colocar seu nome e WhatsApp. Fica salvo neste celular, então na próxima vez você entra direto.</p>
+<form id="reg"><label>Seu nome<input name="n" required autocomplete="given-name"></label><label>WhatsApp com DDD<input name="w" required inputmode="tel" placeholder="(32) 9 0000-0000"></label><button class="pri" style="width:100%">Entrar</button></form></div>`+info();
+  const b=mine();let h=`<p class="small" style="margin:0">Olá,</p><h2 class="hi">${esc(S.me.n)}</h2>`;
+  if(b){
+    const of=b.d===0&&b.ad!=null?SL.find(m=>m>=b.ad&&m<b.h&&free(0,m)):null;
+    if(of!=null)h+=`<div class="card offer"><b>Abriu vaga às ${hm(of)}!</b><br>Quer adiantar seu horário das ${hm(b.h)}?<div class="row"><button data-a="acc" data-m="${of}">Sim, quero às ${hm(of)}</button></div></div>`;
+    h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div><div>${esc(S.sv[b.s].n)} · ${brl(S.sv[b.s].p)}</div>`;
+    if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
+    if(b.d===0){const op=SL.filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
+    h+=`<div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
+  }else{
+    const w=S.wait.findIndex(x=>x.w===S.me.w);
+    h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
+  }
+  h+=`<div class="lab lbl">1 · Escolha o serviço</div><div class="chips">${S.sv.map((s,i)=>`<button data-a="sv" data-i="${i}" aria-pressed="${S.cs===i}"><span class="n">${esc(s.n)}</span><span class="p">${brl(s.p)}</span></button>`).join('')}</div><p class="small">Preços de exemplo.</p>
+<div class="lab lbl">2 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
+<div class="lab lbl">3 · Escolha o horário</div>`;
+  const ls=SL.filter(m=>S.cd>0||m>=NOW);
+  h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra marcar</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${DOT}Livre</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
+  if(b)h+=`<p class="small">Você já tem um horário marcado. Pra trocar, cancele o atual primeiro.</p>`;
+  return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
+}
+
+function cands(m){
+  return [...S.wait.slice().sort((a,b)=>a.at-b.at).map(x=>({k:'w',id:x.id,n:x.n,w:x.w,ch:true})),
+    ...S.b.filter(x=>x.d===0&&x.st==='marcado'&&x.ad!=null&&x.ad<=m&&x.h>m).sort((a,b)=>a.at-b.at).map(x=>({k:'b',id:x.id,n:x.n,w:x.w,h:x.h,ad:x.ad,ch:x.ch}))];
+}
+const nextFree=()=>SL.find(v=>v>=NOW&&free(0,v));
+function encBtn(){const m=nextFree();if(m==null)return '';const n=cands(m).length;return `<button class="side" data-a="enco">Encaixe${n?`<b>${n}</b>`:''}</button>`}
+function encSheet(){
+  const m=nextFree();
+  if(m==null)return `<div class="lab">Encaixe</div><h3>Sem vaga livre hoje</h3><div class="row"><button data-a="x">Fechar</button></div>`;
+  const c=cands(m);
+  return `<div class="lab">Encaixe</div><h3>Vaga livre às ${hm(m)}</h3>${c.length?`<p style="margin:8px 0 4px">Quem quer esse horário:</p><ul class="el">${c.map(x=>`<li><b style="font-size:18px">${esc(x.n)}</b><div class="small">${x.k==='w'?`${DOT}Está na barbearia, sem horário`:`${x.ch?DOT+'Já chegou · ':''}Marcado às ${hm(x.h)}, pode desde ${hm(x.ad)}`}</div><div class="row"><button class="dk" data-a="enc" data-k="${x.k}" data-id="${x.id}" data-m="${m}">Encaixar às ${hm(m)}</button><a class="btn" href="${wa(x.w,`Fala, ${x.n}! Abriu uma vaga hoje às ${hm(m)} no Rogério Salão. Quer vir?`)}">${IC}Chamar</a></div></li>`).join('')}</ul>`:'<p>Ninguém pediu encaixe ainda. Quando alguém pedir, aparece aqui.</p>'}<div class="row"><button data-a="x">Fechar</button></div>`;
+}
+function row(d,m){
+  const x=at(d,m),past=d===0&&m+30<=NOW,now=d===0&&m<=NOW&&NOW<m+30;let c,av='<span class="av free"></span>';
+  if(!x)c=past?'<span class="small">Sem cliente</span>':`<button class="lv" data-a="lv" data-d="${d}" data-m="${m}">+ Horário livre</button>`;
+  else if(x.st==='bloqueado'){av=`<span class="av">${LOCK}</span>`;c=`<b>${esc(x.n)}</b><div class="row" style="margin-top:6px"><button data-a="lb" data-id="${x.id}">Liberar</button></div>`}
+  else{
+    av=`<span class="av">${esc(x.n.charAt(0).toUpperCase())}</span>`;
+    const s=S.sv[x.s];
+    c=`<a class="nm" href="${wa(x.w,`Fala, ${x.n}!`)}">${esc(x.n)}${IC}</a><div class="sv">${esc(s.n)}</div>`;
+    if(x.st==='atendido')c+=`<span class="tag ok">✓ Atendido · ${brl(x.v)}</span>`;
+    else if(x.st==='faltou')c+=`<span class="tag warn">Faltou</span>`;
+    else{
+      if(now)c+=`<span class="tag here">${DOT}Na cadeira agora</span>`;else if(x.ch)c+=`<span class="tag here">${DOT}Já chegou</span>`;
+      if(d===0&&m>NOW&&m<=NOW+30&&!x.ch)c+=`<div class="rem"><div class="al">Falta menos de 30 minutos e ainda não chegou</div><div class="row" style="margin-top:8px"><a class="btn" href="${wa(x.w,`Fala, ${x.n}! Passando pra lembrar do seu horário hoje às ${hm(m)} no Rogério Salão. Confirma que vem? Se precisar cancelar, é só avisar.`)}">${IC}Enviar lembrete</a></div></div>`;
+      c+=`<div class="row">${d===0?`<button class="pri" data-a="ok" data-id="${x.id}">Atendido</button>`:''}${d===0&&m<=NOW?`<button data-a="ft" data-id="${x.id}">Faltou</button>`:''}<button class="dan" data-a="cc" data-id="${x.id}">Cancelar</button></div>`;
+    }
+  }
+  return `<li class="${past?'past':''}">${av}<div>${c}</div><span class="t${now?' now':''}">${hm(m)}</span></li>`;
+}
+function caixa(){
+  const t=S.b.filter(x=>x.d===0),a=t.filter(x=>x.st==='atendido'),tot=a.reduce((s,x)=>s+x.v,0);
+  const per=S.sv.map((s,i)=>{const l=a.filter(x=>x.s===i);return{n:s.n,q:l.length,v:l.reduce((p,x)=>p+x.v,0)}}).filter(x=>x.q);
+  const mx=Math.max(1,...per.map(x=>x.v));
+  return `<div class="stat"><div>Atendimentos hoje<b>${a.length}</b></div><div>Total de hoje<b>${brl(tot)}</b></div><div>Faltas<b>${t.filter(x=>x.st==='faltou').length}</b></div><div>Ainda na agenda<b>${t.filter(x=>x.st==='marcado').length}</b></div></div>
+<div class="lab lbl" style="margin-top:20px">Por serviço</div>${per.map(x=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(x.n)} · ${x.q}×</span><b>${brl(x.v)}</b></div><div class="bar" style="width:${x.v/mx*100}%"></div></div>`).join('')||'<p class="small">Nenhum atendimento ainda.</p>'}
+<p class="small">Na versão de verdade dá pra ver também a semana e o mês.</p>`;
+}
+function pan(){
+  if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form><p class="small">Senha da demonstração: 1234</p></div>`;
+  const d=S.pd;
+  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span>${d===0?encBtn():''}</div>`+
+    (open(d)?`<p class="small" style="margin:4px 0 12px">Toque no nome do cliente pra chamar no WhatsApp.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
+    `<div class="res"><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
+}
+function draw(){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+  $('#app').innerHTML=S.view==='c'?cli():pan();save();
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='mod'){shut();return}
+  const t=e.target.closest('[data-a]');if(!t||t.tagName==='SELECT')return;
+  const a=t.dataset.a,id=+t.dataset.id,m=+t.dataset.m,d=+t.dataset.d,bk=S.b.find(x=>x.id===id);
+  switch(a){
+  case 'view':S.view=t.dataset.v;try{history.replaceState(null,'',S.view==='p'?'#painel':'#cliente')}catch(e){}break;
+  case 'sv':S.cs=+t.dataset.i;break;
+  case 'cd':S.cd=d;break;
+  case 'cdo':S.cd=LATER[0];break;
+  case 'pd':S.pd=d;break;
+  case 'pdo':S.pd=LATER[0];break;
+  case 'eye':S.eye=!S.eye;break;
+  case 'enco':modal(encSheet(),'beige');return;
+  case 'cheg':{const b=mine();if(b)b.ch=true;toast('Pronto! O Rogério já sabe que você chegou.');break}
+  case 'sl':
+    if(mine()){toast('Você já tem um horário marcado.');return}
+    modal(`<h3>Confirmar horário?</h3><p>${esc(S.sv[S.cs].n)} · ${brl(S.sv[S.cs].p)}<br><b>${cap(dlabel(S.cd))} às ${hm(m)}</b></p><div class="row"><button class="pri" data-a="slok" data-m="${m}">Confirmar</button><button data-a="x">Voltar</button></div>`);return;
+  case 'slok':
+    shut();
+    if(!free(S.cd,m)){toast('Esse horário acabou de ser pego. Escolha outro.');break}
+    S.b.push({id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()});S.wait=S.wait.filter(x=>x.w!==S.me.w);
+    toast(`Horário marcado! Te esperamos ${dlabel(S.cd)} às ${hm(m)}.`);break;
+  case 'x':shut();return;
+  case 'mc':modal(`<h3>Cancelar seu horário?</h3><p>Ele volta a ficar livre pra outra pessoa.</p><div class="row"><button class="red" data-a="mcok">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
+  case 'mcok':{const b=mine();if(b)b.st='cancelado';shut();toast('Horário cancelado.');break}
+  case 'acc':{const b=mine();if(b&&free(0,m)){const o=b.h;b.h=m;b.ad=null;toast(`Pronto! Seu horário passou de ${hm(o)} pra ${hm(m)}.`)}break}
+  case 'wt':{const i=S.wait.findIndex(x=>x.w===S.me.w);if(i<0){S.wait.push({id:nid(),n:S.me.n,w:S.me.w,at:Date.now()});toast('Pronto! O Rogério já sabe que você está aqui.')}else S.wait.splice(i,1);break}
+  case 'out':S.me=null;break;
+  case 'ok':modal(`<h3>${esc(bk.n)} foi atendido</h3><p>Qual serviço foi feito?</p>${S.sv.map((s,i)=>`<button style="width:100%;margin-bottom:8px;justify-content:space-between" data-a="okv" data-id="${id}" data-i="${i}"><span>${esc(s.n)}</span><span>${brl(s.p)}</span></button>`).join('')}<button data-a="x" style="width:100%">Voltar</button>`);return;
+  case 'okv':bk.st='atendido';bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);break;
+  case 'ft':bk.st='faltou';bk.ad=null;break;
+  case 'cc':modal(`<h3>Cancelar o horário de ${esc(bk.n)}?</h3><p>O horário das ${hm(bk.h)} volta a ficar livre.</p><div class="row"><button class="red" data-a="ccok" data-id="${id}">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
+  case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
+  case 'lv':modal(`<h3>${hm(m)} · ${dlabel(d)}</h3><p>Esse horário está livre. O que você quer fazer?</p><div class="row"><button class="pri" data-a="nw" data-d="${d}" data-m="${m}">Marcar um cliente</button><button data-a="bk" data-d="${d}" data-m="${m}">Bloquear horário</button></div><div class="row"><button data-a="x">Voltar</button></div>`);return;
+  case 'bk':shut();S.b.push({id:nid(),d,h:m,n:'Bloqueado',w:'',s:0,st:'bloqueado',v:0,at:0});break;
+  case 'lb':S.b=S.b.filter(x=>x.id!==id);break;
+  case 'nw':modal(`<h3>Marcar às ${hm(m)}</h3><p class="small">Pra quem pediu por telefone ou pessoalmente.</p><form id="nwf" data-d="${d}" data-m="${m}"><label>Nome<input name="n" required></label><label>WhatsApp (opcional)<input name="w" inputmode="tel"></label><label>Serviço<select name="s">${S.sv.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('')}</select></label><div class="row"><button class="pri">Marcar</button><button type="button" data-a="x">Voltar</button></div></form>`);return;
+  case 'enc':
+    shut();
+    if(!free(0,m))break;
+    if(t.dataset.k==='w'){const w=S.wait.find(x=>x.id===id);if(!w)break;S.wait=S.wait.filter(x=>x.id!==id);S.b.push({id:nid(),d:0,h:m,n:w.n,w:w.w,s:0,st:'marcado',v:0,at:Date.now(),ch:true});toast(`${w.n} encaixado às ${hm(m)}.`)}
+    else if(bk){const o=bk.h;bk.h=m;bk.ad=null;toast(`${bk.n} passou pra ${hm(m)}. O horário das ${hm(o)} ficou livre.`)}
+    break;
+  case 'rs':S=seed();shut();toast('Demonstração recomeçada.');break;
+  default:return;
+  }
+  draw();
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.a!=='ad')return;const b=mine();if(!b)return;
+  b.ad=e.target.value===''?null:+e.target.value;draw();
+  toast(b.ad==null?'Ok, você fica no seu horário.':'Combinado! Se abrir vaga a partir das '+hm(b.ad)+', aparece aqui pra você.');
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
+  if(f.id==='reg'){const w=v('w').replace(/\D/g,'');if(w.length<10){toast('Confira o WhatsApp com DDD.');return}S.me={n:v('n'),w:'55'+w}}
+  else if(f.id==='pin'){if(v('p')!=='1234'){toast('Senha errada. Na demonstração é 1234.');return}S.pin=true}
+  else if(f.id==='nwf'){S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.')}
+  draw();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+{const vs=[...document.querySelectorAll('.bgv')];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs[0].removeAttribute('autoplay');vs[0].pause()}
+else vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];try{n.currentTime=0}catch(e){}const p=n.play();if(p)p.catch(()=>{});n.classList.add('on');v.classList.remove('on')}))}
+const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
+addEventListener('hashchange',()=>{fromHash();draw()});
+if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
+draw();
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
