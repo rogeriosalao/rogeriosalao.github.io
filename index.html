@@ -12,9 +12,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rogério Salão">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#EFEAE2;--card:#FFFFFF;--hov:#F0F2F5;--ink:#111B21;--mute:#667781;--line:#D1D7DB;--gold:#008069;--on:#16100C;--green:#25D366;--gd:#008069;--tint:#D9FDD3;--red:#C0392B;--bsd:'Big Shoulders Display',Impact,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light;--bg:#F7F8FA;--card:#FFFFFF;--hov:#F0F2F5;--ink:#111B21;--mute:#667781;--line:#D1D7DB;--gold:#0F7A3E;--on:#16100C;--green:#25D366;--gd:#1DAA61;--gt:#0F7A3E;--tint:#D9FDD3;--red:#C0392B;--bsd:'Big Shoulders Display',Impact,sans-serif;--sys:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sys);overflow-x:clip}
 h1{font-family:var(--bsd);font-weight:800;text-transform:uppercase;line-height:1;margin:0}
@@ -24,16 +24,16 @@ button,.btn{cursor:pointer;border:1px solid var(--line);border-radius:999px;min-
 button:hover,.btn:hover{background:var(--hov)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .pri,.btn.pri{background:var(--gd);border-color:var(--gd);color:#fff;padding:12px 22px}
-.pri:hover,.btn.pri:hover{background:#006E5A}
+.pri:hover,.btn.pri:hover{background:#179552}
 .pri .wa{color:#fff}
-.out{border-color:var(--gd);color:var(--gd)}.out:hover{background:var(--tint)}
+.out{border-color:var(--gd);color:var(--gt)}.out:hover{background:var(--tint)}
 .dan{color:var(--red)}
 .red{background:var(--red);border-color:var(--red);color:#fff}
-a{color:var(--gd)}
+a{color:var(--gt)}
 .wrap{max-width:760px;margin:0 auto;padding:0 32px}
 @media(max-width:600px){.wrap{padding:0 16px}}
 .small{font-size:14px;color:var(--mute)}
-.lab{font-size:14px;font-weight:600;color:var(--gd);display:flex;align-items:center;gap:10px}
+.lab{font-size:14px;font-weight:600;color:var(--gt);display:flex;align-items:center;gap:10px}
 .ic{width:18px;height:18px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -56,26 +56,26 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .demo{background:#FFEECD;color:#54656F;font-size:14px;padding:10px 0}
 .demo b{color:#111B21}
 </style>
-<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="auto" aria-hidden="true"></video><div class="wrap"><div class="lab">Barbearia</div><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
+<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><div class="lab">Barbearia</div><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
 <div class="seg" role="group" aria-label="Escolher tela"><button data-a="view" data-v="c" aria-pressed="true">App do cliente</button><button data-a="view" data-v="p" aria-pressed="false">Painel do Rogério</button></div></div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
 <style>
 main{padding:16px 0 32px}
-.card{background:var(--card);border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(11,20,26,.1)}
+.card{background:var(--card);border:1px solid #E9EDEF;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(11,20,26,.1)}
 .hi{font-size:30px;margin:2px 0 4px}
 .lbl{margin:28px 0 10px}
 .chips,.dchips{display:flex;gap:8px}
 .chips{flex-wrap:wrap}
 .dchips{overflow-x:auto;margin-top:10px;padding-bottom:4px}.dchips button{flex:none}
 .chips button,.dchips button,.tabs button{border-radius:999px;background:#fff;border:1px solid var(--line);padding:8px 16px;min-height:42px;gap:8px;font-weight:600}
-.chips .p{color:var(--gd);font-weight:700}
+.chips .p{color:var(--gt);font-weight:700}
 .chips button[aria-pressed=true],.dchips button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--tint);border-color:#A7E8B5;color:#0A3D2E}
 .tabs{display:flex;gap:8px}.tabs button{flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .grid button{flex-direction:column;gap:4px;min-height:70px;padding:8px 4px;border-radius:12px;background:#fff;border:2px solid #9DE3B0;color:var(--ink)}
 .grid .hr{font-weight:700;font-size:22px;line-height:1}
-.grid .st{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;color:var(--gd)}
+.grid .st{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;color:var(--gt)}
 .grid .st .dot{width:8px;height:8px;margin:0;box-shadow:none}
 .grid button:not(.off):hover{background:var(--tint)}
 .grid .off,.grid .off:hover{background:#E9EDEF;border:2px solid transparent;color:#8696A0;cursor:default}
@@ -100,7 +100,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .av.free{background:transparent;border:1.5px dashed #D1D7DB}
 .av .lock{width:18px;height:18px}
 .ag .t{font-size:13px;font-weight:600;color:var(--mute);padding-top:4px}
-.ag .t.now{color:var(--gd)}
+.ag .t.now{color:var(--gt)}
 .ag .nm{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .ag .past{opacity:.55}
 .ag .sv{color:var(--mute);font-size:15px}
@@ -129,10 +129,23 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .box.beige{background:#F7F8FA}
 .beige .dk{background:var(--gd);color:#fff;border-color:var(--gd)}
 .el{list-style:none;margin:0;padding:0}.el li{padding:12px 0;border-bottom:1px solid var(--line)}
+.verso{max-width:760px;margin:8px auto 24px;padding:0 16px;text-align:center;font-size:19px;font-style:italic;color:var(--ink)}.verso span{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--gt);margin-top:4px}
+.ag li.r{display:grid;grid-template-columns:50px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 14px;min-height:48px;cursor:pointer;border-bottom:1px solid #EEF0F1}
+.ag li.r:hover{background:#F5F6F6}
+.r .t{font-weight:700;font-size:15px;color:var(--ink);padding:0}
+.r .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .who b{font-size:16px}.r .who small{color:var(--mute);font-size:13px}
+.r.free .fr{color:var(--gt);font-weight:600;font-size:14px}
+.r.blk .nm2{color:var(--mute);display:flex;align-items:center;gap:6px;font-size:14px}
+.r.now{background:#F0FBF3}.r.now .t{color:var(--gt)}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap}
+.st.ok{background:#E7F6EC;color:#0A6B45}.st.warn{background:#FDE8E4;color:var(--red)}.st.here{background:var(--tint);color:#0A3D2E}.st.here .dot{width:8px;height:8px;margin-right:5px;box-shadow:none}.st.bell{background:#FFF1C9;color:#7A5200}
+.pv header{min-height:0!important;padding:14px 0 12px}.pv header h1{font-size:28px;margin-top:0}.pv header h1 br{display:none}.pv header h1 span::before{content:" "}.pv header .sub,.pv header .lab,.pv .bgv,.pv .demo{display:none}.pv header .seg{margin-top:10px}.pv header::before{background:#0B141A}.pv main{padding-top:10px}
+.st.ck{width:26px;height:26px;padding:0;justify-content:center;font-size:15px;background:#1DAA61;color:#fff}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
+<p class="verso">“Até aqui nos ajudou o Senhor.”<span>1 Samuel 7:12</span></p>
 <footer class="wrap small" style="padding-bottom:40px">Protótipo do app do Rogério Salão. Nesta demonstração os dados ficam só neste navegador.
 <div class="row"><button class="ghost" data-a="rs">Recomeçar demonstração</button></div></footer>
 <div class="mod" id="mod" hidden><div class="box" id="modb" role="dialog" aria-modal="true"></div></div>
@@ -233,22 +246,22 @@ function encSheet(){
   return `<div class="lab">Encaixe</div><h3>Vaga livre às ${hm(m)}</h3>${c.length?`<p style="margin:8px 0 4px">Quem quer esse horário:</p><ul class="el">${c.map(x=>`<li><b style="font-size:18px">${esc(x.n)}</b><div class="small">${x.k==='w'?`${DOT}Está na barbearia, sem horário`:`${x.ch?DOT+'Já chegou · ':''}Marcado às ${hm(x.h)}, pode desde ${hm(x.ad)}`}</div><div class="row"><button class="dk" data-a="enc" data-k="${x.k}" data-id="${x.id}" data-m="${m}">Encaixar às ${hm(m)}</button><a class="btn" href="${wa(x.w,`Fala, ${x.n}! Abriu uma vaga hoje às ${hm(m)} no Rogério Salão. Quer vir?`)}">${IC}Chamar</a></div></li>`).join('')}</ul>`:'<p>Ninguém pediu encaixe ainda. Quando alguém pedir, aparece aqui.</p>'}<div class="row"><button data-a="x">Fechar</button></div>`;
 }
 function row(d,m){
-  const x=at(d,m),past=d===0&&m+30<=NOW,now=d===0&&m<=NOW&&NOW<m+30;let c,av='<span class="av free"></span>';
-  if(!x)c=past?'<span class="small">Sem cliente</span>':`<button class="lv" data-a="lv" data-d="${d}" data-m="${m}">+ Horário livre</button>`;
-  else if(x.st==='bloqueado'){av=`<span class="av">${LOCK}</span>`;c=`<b>${esc(x.n)}</b><div class="row" style="margin-top:6px"><button data-a="lb" data-id="${x.id}">Liberar</button></div>`}
-  else{
-    av=`<span class="av">${esc(x.n.charAt(0).toUpperCase())}</span>`;
-    const s=S.sv[x.s];
-    c=`<a class="nm" href="${wa(x.w,`Fala, ${x.n}!`)}">${esc(x.n)}${IC}</a><div class="sv">${esc(s.n)}</div>`;
-    if(x.st==='atendido')c+=`<span class="tag ok">✓ Atendido · ${brl(x.v)}</span>`;
-    else if(x.st==='faltou')c+=`<span class="tag warn">Faltou</span>`;
-    else{
-      if(now)c+=`<span class="tag here">${DOT}Na cadeira agora</span>`;else if(x.ch)c+=`<span class="tag here">${DOT}Já chegou</span>`;
-      if(d===0&&m>NOW&&m<=NOW+30&&!x.ch)c+=`<div class="rem"><div class="al">Falta menos de 30 minutos e ainda não chegou</div><div class="row" style="margin-top:8px"><a class="btn" href="${wa(x.w,`Fala, ${x.n}! Passando pra lembrar do seu horário hoje às ${hm(m)} no Rogério Salão. Confirma que vem? Se precisar cancelar, é só avisar.`)}">${IC}Enviar lembrete</a></div></div>`;
-      c+=`<div class="row">${d===0?`<button class="pri" data-a="ok" data-id="${x.id}">Atendido</button>`:''}${d===0&&m<=NOW?`<button data-a="ft" data-id="${x.id}">Faltou</button>`:''}<button class="dan" data-a="cc" data-id="${x.id}">Cancelar</button></div>`;
-    }
-  }
-  return `<li class="${past?'past':''}">${av}<div>${c}</div><span class="t${now?' now':''}">${hm(m)}</span></li>`;
+  const x=at(d,m),past=d===0&&m+30<=NOW,now=d===0&&m<=NOW&&NOW<m+30;
+  if(!x)return past?'':`<li class="r free" data-a="lv" data-d="${d}" data-m="${m}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="fr">+ Livre</span><span></span></li>`;
+  if(x.st==='bloqueado')return `<li class="r blk" data-a="bl" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="nm2">${LOCK}${esc(x.n)}</span><span></span></li>`;
+  const soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch&&x.st==='marcado';
+  const st=x.st==='atendido'?'<span class="st ok ck" aria-label="Atendido">✓</span>':x.st==='faltou'?'<span class="st warn">Faltou</span>':now?`<span class="st here">${DOT}Cortando</span>`:x.ch?`<span class="st here">${DOT}Chegou</span>`:soon?'<span class="st bell">Lembrar</span>':'<span></span>';
+  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b> <small>${esc(S.sv[x.s].n)}</small></span>${st}</li>`;
+}
+function bsheet(x){
+  const d=x.d,m=x.h,soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch;
+  let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(S.sv[x.s].n)}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
+  if(x.ch&&x.st==='marcado')h+=`<span class="tag here">${DOT}Já chegou na barbearia</span>`;
+  h+=`<div class="row"><a class="btn" href="${wa(x.w,`Fala, ${x.n}!`)}">${IC}Chamar no WhatsApp</a>`;
+  if(soon&&x.st==='marcado')h+=`<a class="btn" href="${wa(x.w,`Fala, ${x.n}! Passando pra lembrar do seu horário hoje às ${hm(m)} no Rogério Salão. Confirma que vem? Se precisar cancelar, é só avisar.`)}">${IC}Enviar lembrete</a>`;
+  h+='</div>';
+  if(x.st==='marcado')h+=`<div class="row">${d===0?`<button class="pri" data-a="ok" data-id="${x.id}">Atendido</button>`:''}${d===0&&m<=NOW?`<button data-a="ft" data-id="${x.id}">Faltou</button>`:''}<button class="dan" data-a="cc" data-id="${x.id}">Cancelar horário</button></div>`;
+  return h+'<div class="row"><button data-a="x">Fechar</button></div>';
 }
 function caixa(){
   const t=S.b.filter(x=>x.d===0),a=t.filter(x=>x.st==='atendido'),tot=a.reduce((s,x)=>s+x.v,0);
@@ -262,11 +275,12 @@ function pan(){
   if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form><p class="small">Senha da demonstração: 1234</p></div>`;
   const d=S.pd;
   return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span>${d===0?encBtn():''}</div>`+
-    (open(d)?`<p class="small" style="margin:4px 0 12px">Toque no nome do cliente pra chamar no WhatsApp.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
+    (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
     `<div class="res"><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
 }
 function draw(){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+  document.body.classList.toggle('pv',S.view==='p');
   $('#app').innerHTML=S.view==='c'?cli():pan();save();
 }
 
@@ -300,12 +314,14 @@ document.addEventListener('click',e=>{
   case 'out':S.me=null;break;
   case 'ok':modal(`<h3>${esc(bk.n)} foi atendido</h3><p>Qual serviço foi feito?</p>${S.sv.map((s,i)=>`<button style="width:100%;margin-bottom:8px;justify-content:space-between" data-a="okv" data-id="${id}" data-i="${i}"><span>${esc(s.n)}</span><span>${brl(s.p)}</span></button>`).join('')}<button data-a="x" style="width:100%">Voltar</button>`);return;
   case 'okv':bk.st='atendido';bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);break;
-  case 'ft':bk.st='faltou';bk.ad=null;break;
+  case 'ft':shut();bk.st='faltou';bk.ad=null;break;
   case 'cc':modal(`<h3>Cancelar o horário de ${esc(bk.n)}?</h3><p>O horário das ${hm(bk.h)} volta a ficar livre.</p><div class="row"><button class="red" data-a="ccok" data-id="${id}">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
   case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
+  case 'rw':modal(bsheet(bk));return;
+  case 'bl':modal(`<div class="lab">${cap(dlabel(bk.d))} · ${hm(bk.h)}</div><h3>Horário bloqueado</h3><p>${esc(bk.n)}</p><div class="row"><button class="pri" data-a="lb" data-id="${bk.id}">Liberar horário</button><button data-a="x">Fechar</button></div>`);return;
   case 'lv':modal(`<h3>${hm(m)} · ${dlabel(d)}</h3><p>Esse horário está livre. O que você quer fazer?</p><div class="row"><button class="pri" data-a="nw" data-d="${d}" data-m="${m}">Marcar um cliente</button><button data-a="bk" data-d="${d}" data-m="${m}">Bloquear horário</button></div><div class="row"><button data-a="x">Voltar</button></div>`);return;
   case 'bk':shut();S.b.push({id:nid(),d,h:m,n:'Bloqueado',w:'',s:0,st:'bloqueado',v:0,at:0});break;
-  case 'lb':S.b=S.b.filter(x=>x.id!==id);break;
+  case 'lb':shut();S.b=S.b.filter(x=>x.id!==id);break;
   case 'nw':modal(`<h3>Marcar às ${hm(m)}</h3><p class="small">Pra quem pediu por telefone ou pessoalmente.</p><form id="nwf" data-d="${d}" data-m="${m}"><label>Nome<input name="n" required></label><label>WhatsApp (opcional)<input name="w" inputmode="tel"></label><label>Serviço<select name="s">${S.sv.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('')}</select></label><div class="row"><button class="pri">Marcar</button><button type="button" data-a="x">Voltar</button></div></form>`);return;
   case 'enc':
     shut();
@@ -330,10 +346,18 @@ document.addEventListener('submit',e=>{
   else if(f.id==='nwf'){S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.')}
   draw();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='Enter'&&e.target.matches('li[data-a]'))e.target.click()});
 {const vs=[...document.querySelectorAll('.bgv')];
+const go=v=>{try{v.muted=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs[0].removeAttribute('autoplay');vs[0].pause()}
-else vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];try{n.currentTime=0}catch(e){}const p=n.play();if(p)p.catch(()=>{});n.classList.add('on');v.classList.remove('on')}))}
+else{
+  go(vs[0]);
+  const kick=()=>{const v=vs.find(x=>x.classList.contains('on'));if(v&&v.paused)go(v)};
+  document.addEventListener('touchstart',kick,{passive:true});document.addEventListener('click',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  vs[0].addEventListener('timeupdate',()=>{const v=vs[0];if(vs[1].preload==='none'&&v.duration&&v.currentTime>v.duration-5){vs[1].preload='auto';vs[1].load()}});
+  vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];if(n.preload==='none'){n.preload='auto';n.load()}try{n.currentTime=0}catch(e){}go(n);n.classList.add('on');v.classList.remove('on')}))
+}}
 const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
 addEventListener('hashchange',()=>{fromHash();draw()});
 if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
