@@ -56,7 +56,7 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .demo{background:#FFF176;color:#3D3500;font-size:14px;padding:10px 0}
 .demo b{color:#111B21}
 </style>
-<header><video class="bgv on" src="corte.mp4" poster="corte.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="barba.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
+<header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
 <div class="seg" role="group" aria-label="Escolher tela"><button data-a="view" data-v="c" aria-pressed="true">App do cliente</button><button data-a="view" data-v="p" aria-pressed="false">Painel do Rogério</button></div></div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
@@ -410,8 +410,10 @@ else{
   const kick=()=>{const v=vs.find(x=>x.classList.contains('on'));if(v&&v.paused)go(v)};
   document.addEventListener('touchstart',kick,{passive:true});document.addEventListener('click',kick);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
-  vs[0].addEventListener('timeupdate',()=>{const v=vs[0];if(vs[1].preload==='none'&&v.duration&&v.currentTime>v.duration-5){vs[1].preload='auto';vs[1].load()}});
-  vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];if(n.preload==='none'){n.preload='auto';n.load()}try{n.currentTime=0}catch(e){}go(n);n.classList.add('on');v.classList.remove('on')}))
+  vs[0].addEventListener('timeupdate',()=>{const v=vs[0];if(vs[1].preload==='none'&&v.duration&&v.currentTime>v.duration-8){vs[1].preload='auto';vs[1].load()}});
+  vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];if(n.preload==='none'){n.preload='auto';n.load()}try{n.currentTime=0}catch(e){}go(n);n.classList.add('on');v.classList.remove('on');setTimeout(()=>{if(n.paused||n.currentTime<0.2){n.classList.remove('on');v.classList.add('on');try{v.currentTime=0}catch(e){}go(v)}},3500)}))
+  let last=-1,tries=0;
+  setInterval(()=>{if(document.hidden||document.body.classList.contains('pv'))return;const v=vs.find(x=>x.classList.contains('on'));if(!v||v.ended)return;if(v.paused||v.currentTime===last){if(tries<6){tries++;if(!v.paused)try{v.load()}catch(e){}go(v)}}else tries=0;last=v.currentTime},2500);
 }}
 const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
 addEventListener('hashchange',()=>{fromHash();draw()});
