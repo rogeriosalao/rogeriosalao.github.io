@@ -158,6 +158,8 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .cf{text-align:center}.cfi{width:64px;height:64px;border-radius:50%;background:var(--gd);color:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;margin:4px auto 12px}
 .cfb{text-align:left;background:#F7F8FA;border-radius:12px;padding:6px 14px;margin:16px 0}.cfb div{padding:8px 0;border-bottom:1px solid #E9EDEF}.cfb div:last-child{border:0}.cfb span{display:block;font-size:12px;color:var(--mute)}
 .col{display:grid;gap:8px}.col .btn,.col button{width:100%}
+.grid button.sel,.grid button.sel:hover{background:var(--gd);border-color:var(--gd);color:#fff}.grid button.sel .st{color:#fff}
+.bookb{width:100%;flex-direction:column;gap:2px;margin-top:18px;padding:14px 20px;font-size:18px}.bookb small{font-size:14px;font-weight:500;opacity:.9}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -261,11 +263,13 @@ function cli(){
     const w=S.wait.findIndex(x=>x.w===S.me.w);
     h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
   }
-  h+=`<div class="lab lbl">1 · Escolha o serviço</div><div class="chips">${S.sv.map((s,i)=>`<button data-a="sv" data-i="${i}" aria-pressed="${S.cs===i}"><span class="n">${esc(s.n)}</span><span class="p">${brl(s.p)}</span></button>`).join('')}</div><p class="small">Preços de exemplo.</p>
-<div class="lab lbl">2 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
-<div class="lab lbl">3 · Escolha o horário</div>`;
+  if(S.sel!=null&&!free(S.cd,S.sel))S.sel=null;
+  h+=`<div class="lab lbl">1 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
+<div class="lab lbl">2 · Escolha o horário</div>`;
   const ls=SL.filter(m=>S.cd>0||m>=NOW);
-  h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra marcar</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${DOT}Livre</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
+  h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
+  h+=`<div class="lab lbl" id="svc">3 · Escolha o serviço</div><div class="chips">${S.sv.map((s,i)=>`<button data-a="sv" data-i="${i}" aria-pressed="${S.cs===i}"><span class="n">${esc(s.n)}</span><span class="p">${brl(s.p)}</span></button>`).join('')}</div><p class="small">Preços de exemplo.</p>`;
+  h+=S.sel!=null&&!b?`<button class="pri bookb" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}<small>${esc(S.sv[S.cs].n)} · ${brl(S.sv[S.cs].p)}</small></button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
   if(b)h+=`<p class="small">Você já tem um horário marcado. Pra trocar, cancele o atual primeiro.</p>`;
   return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
 }
@@ -355,8 +359,8 @@ document.addEventListener('click',e=>{
   switch(a){
   case 'view':S.view=t.dataset.v;try{history.replaceState(null,'',S.view==='p'?'#painel':'#cliente')}catch(e){}break;
   case 'sv':S.cs=+t.dataset.i;break;
-  case 'cd':S.cd=d;break;
-  case 'cdo':S.cd=LATER[0];break;
+  case 'cd':S.cd=d;S.sel=null;break;
+  case 'cdo':S.cd=LATER[0];S.sel=null;break;
   case 'pd':S.pd=d;break;
   case 'pdo':S.pd=LATER[0];break;
   case 'eye':S.eye=!S.eye;break;
@@ -364,7 +368,11 @@ document.addEventListener('click',e=>{
   case 'cheg':{const b=mine();if(b)b.ch=true;toast('Pronto! O Rogério já sabe que você chegou.');break}
   case 'sl':
     if(mine()){toast('Você já tem um horário marcado.');return}
-    modal(`<h3>Confirmar horário?</h3><p>${esc(S.sv[S.cs].n)} · ${brl(S.sv[S.cs].p)}<br><b>${cap(dlabel(S.cd))} às ${hm(m)}</b></p><div class="row"><button class="pri" data-a="slok" data-m="${m}">Confirmar</button><button data-a="x">Voltar</button></div>`);return;
+    S.sel=m;draw();setTimeout(()=>{const el=document.getElementById('svc');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);return;
+  case 'book':{
+    if(mine()){toast('Você já tem um horário marcado.');return}
+    const mm=S.sel;if(mm==null||!free(S.cd,mm)){S.sel=null;toast('Esse horário acabou de ser pego. Escolha outro.');break}
+    const nb={id:nid(),d:S.cd,h:mm,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);S.sel=null;draw();window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(nb));return}
   case 'slok':
     shut();
     if(!free(S.cd,m)){toast('Esse horário acabou de ser pego. Escolha outro.');break}
