@@ -66,6 +66,9 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .aj2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.aj2 label{display:block;font-size:14px;color:var(--mute)}
 .mod input[type=checkbox]{width:20px;height:20px;margin:0;padding:0;accent-color:#1DAA61}
 .hdc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.hdc b{font-size:20px}.hdc .lab{margin-bottom:2px}
+.bookbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;margin-top:16px}.bookbar .bookb{width:100%;box-shadow:0 6px 20px rgba(11,20,26,.25)}
+.card.ask{background:#FFF8D6;border:1px solid #F5D76E;margin-top:14px}
+.ptr{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;background:#0B141A;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 .ajck{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:15px}
 .ajd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.ajd label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:14px}
 .stat small{display:block;font-size:12px;font-weight:600;margin-top:2px}.stat small.up{color:#0F7A3E}.stat small.dn{color:#C0392B}
@@ -146,7 +149,13 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .el{list-style:none;margin:0;padding:0}.el li{padding:12px 0;border-bottom:1px solid var(--line)}
 .verso{max-width:760px;margin:8px auto 24px;padding:0 16px;text-align:center;font-size:19px;font-style:italic;color:var(--ink)}.verso span{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--gt);margin-top:4px}
 .ag li.r{display:grid;grid-template-columns:minmax(50px,max-content) minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 14px;min-height:48px;cursor:pointer;border-bottom:1px solid #EEF0F1}
-.ag li.r:hover{background:#F5F6F6}
+.ag li.r:hover{filter:brightness(.98)}
+.ag li.r{border-left:5px solid transparent}
+.ag li.r.free{background:#F3F5F6;border-left-color:#D1D7DB}.ag li.r.free .t{color:#8696A0;font-weight:600}
+.ag li.r:not(.free):not(.blk){background:#fff;border-left-color:#1DAA61}
+.ag li.r:not(.free):not(.blk) .who b{color:#111B21}
+.ag li.r.blk{background:#ECEFF1;border-left-color:#8696A0}
+.ag li.r.now{background:#E7F8EC}
 .r .t{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;font-size:15px;color:var(--ink);padding:0}
 .r .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .who b{font-size:16px}.r .who small{color:var(--mute);font-size:13px}
 .r.free .fr{color:var(--gt);font-weight:600;font-size:14px}
@@ -315,8 +324,8 @@ function days(sel,a,ao){
 function confSheet(x){
   return `<div class="cf"><div class="cfi">✓</div><h3>Horário marcado!</h3><p style="margin:4px 0 0">Te esperamos, ${esc(x.n)}.</p>
 <div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
-<p class="small" style="margin:0 0 14px">O pagamento é feito <b>depois do corte</b>, no Pix ou direto com o Rogério.</p><div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)}. Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="x">Fechar</button></div>
-<p class="small" style="margin:12px 0 0">Se precisar cancelar, é só abrir o app de novo.</p></div>`;
+<p style="margin:0 0 14px">Você foi marcado para <b>${dlabel(x.d)} às ${hm(x.h)}</b>. Se precisar <b>remarcar ou cancelar</b>, é só abrir o app de novo: está tudo aqui.</p><div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)}. Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="x">Fechar</button></div>
+</div>`;
 }
 function cli(){
   if(!S.me)return VD()+`<div class="card"><h2 class="hi">Bem-vindo!</h2><p>Pra marcar seu horário, é só colocar seu nome e WhatsApp. Fica salvo neste celular, então na próxima vez você entra direto.</p>
@@ -325,23 +334,29 @@ function cli(){
   if(b){
     const of=b.d===0&&b.ad!=null?slotsFor(0).find(m=>m>=b.ad&&m<b.h&&free(0,m)):null;
     if(of!=null)h+=`<div class="card offer"><b>Abriu vaga às ${hm(of)}!</b><br>Quer adiantar seu horário das ${hm(b.h)}?<div class="row"><button data-a="acc" data-m="${of}">Sim, quero às ${hm(of)}</button></div></div>`;
+    const falta=b.d===0?b.h-NOW:9999,perto=b.d===0&&falta<=30;
     h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div>`;
-    if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
+    if(!b.ch&&b.st==='marcado')h+=`<p style="margin:8px 0 0">Você está marcado para <b>${dlabel(b.d)} às ${hm(b.h)}</b>. Se quiser remarcar ou cancelar, é por aqui.</p>`;
+    if(perto&&!b.ch)h+=`<div class="card ask"><b>${falta>0?`Falta${falta>1?'m':''} ${falta} minuto${falta>1?'s':''} pro seu horário.`:'Chegou a hora do seu horário.'}</b><br>Você já está na barbearia?<div class="row"><button class="pri" data-a="cheg">${DOT}Sim, cheguei</button></div></div>`;
+    if(b.d===0&&b.ch)h+=`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`;
     if(b.d===0){const op=slotsFor(0).filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
-    h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
+    h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a></div>${b.ch?'':`<div class="row"><button data-a="rem">Remarcar</button><button class="dan" data-a="mc">Cancelar</button></div>`}</div>`;
+    if(b.d===0&&(b.ch||b.st==='atendido'))h+=pixBox();
   }else{
+    const at=S.b.find(x=>x.w===S.me.w&&x.d===0&&x.st==='atendido');
+    if(at)h+=`<div class="card mine"><div class="small">Atendimento de hoje · ${hm(at.h)}</div><p style="margin:6px 0 0">Valeu pela visita, ${esc(S.me.n)}! Se ainda não pagou, é só fazer o Pix abaixo.</p></div>`+pixBox();
     const w=S.wait.findIndex(x=>x.w===S.me.w);
     h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
   }
+  if(b&&!S.rem)return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
   if(S.sel!=null&&!free(S.cd,S.sel))S.sel=null;
+  if(b&&S.rem)h+=`<div class="card ask"><b>Remarcar</b><br>Escolha o novo dia e horário. O seu horário atual (${dlabel(b.d)} às ${hm(b.h)}) continua guardado até você confirmar.<div class="row"><button data-a="remx">Desistir de remarcar</button></div></div>`;
   h+=`<div class="lab lbl">1 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
 <div class="lab lbl">2 · Escolha o horário</div>`;
-  if(REAL&&!S.ld)return h+'<p class="small" style="text-align:center;margin:18px 0">Carregando a agenda…</p>'+pixBox()+info();
+  if(REAL&&!S.ld)return h+'<p class="small" style="text-align:center;margin:18px 0">Carregando a agenda…</p>'+info();
   const ls=slotsFor(S.cd).filter(m=>S.cd>0||m>=NOW);
   h+=!open(S.cd)?fech():(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
-  h+=S.sel!=null&&!b?`<button class="pri bookb" id="svc" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}</button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
-  h+=pixBox();
-  if(b)h+=`<p class="small">Você já tem um horário marcado. Pra trocar, cancele o atual primeiro.</p>`;
+  h+=S.sel!=null?`<div class="bookbar"><button class="pri bookb" id="svc" data-a="${b?'remok':'book'}">${b?'Trocar para':'Marcar'} ${dlabel(S.cd)} às ${hm(S.sel)}</button></div>`:'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>';
   return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
 }
 
@@ -363,7 +378,7 @@ function row(d,m){
   if(x.st==='bloqueado')return `<li class="r blk" data-a="bl" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="nm2">${LOCK}${esc(x.n)}</span><span></span></li>`;
   const soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch&&x.st==='marcado';
   const st=x.st==='atendido'?'<span class="st ok ck" aria-label="Atendido">✓</span>':x.st==='faltou'?'<span class="st warn">Faltou</span>':now?`<span class="st here">${DOT}Cortando</span>`:x.ch?`<span class="st here">${DOT}Chegou</span>`:soon?'<span class="st bell">Lembrar</span>':'<span></span>';
-  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} <small>${esc(svn(x)||'Serviço a definir')}</small></span>${st}</li>`;
+  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} ${svn(x)?`<small>${esc(svn(x))}</small>`:''}</span>${st}</li>`;
 }
 const quando=x=>x.d===0?'hoje':x.d===1?'amanhã':'pra '+dlabel(x.d);
 const lembMsg=x=>`Fala, ${x.n}! Aqui é o Rogério Barbeiro. Só passando pra lembrar que você está marcado ${quando(x)} às ${hm(x.h)} ${svn(x)?' ('+svn(x)+')':''}. Te espero! Se precisar remarcar, é só me avisar por aqui.`;
@@ -375,7 +390,7 @@ function lembSheet(d){
 }
 function bsheet(x){
   const d=x.d,m=x.h,soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch;
-  let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(svn(x)||'Serviço a definir')}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
+  let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(svn(x)||'')}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
   const c=S.cl&&S.cl[x.w];
   if(c)h+=`<p class="small" style="margin:4px 0 0">${c.fiel?'<b style="color:#B07D00">Cliente fiel</b> · ':''}Cliente desde ${c.since} · ${c.vis} cortes</p>`;
   if(x.ch&&x.st==='marcado')h+=`<span class="tag here">${DOT}Já chegou na barbearia</span>`;
@@ -464,8 +479,13 @@ document.addEventListener('click',e=>{
   case 'enco':modal(encSheet(),'beige');return;
   case 'cheg':{const b=mine();if(b){b.ch=true;api('cheg',{id:b.id})}toast('Pronto! O Rogério já sabe que você chegou.');break}
   case 'sl':
-    if(mine()){toast('Você já tem um horário marcado.');return}
-    S.sel=m;draw();setTimeout(()=>{const el=document.getElementById('svc');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);return;
+    if(mine()&&!S.rem){toast('Você já tem um horário marcado.');return}
+    S.sel=m;draw();return;
+  case 'rem':S.rem=true;S.sel=null;draw();window.scrollTo({top:0,behavior:'smooth'});return;
+  case 'remx':S.rem=false;S.sel=null;break;
+  case 'remok':{const b=mine(),mm=S.sel,dd=S.cd;if(!b||mm==null)return;
+    if(!REAL){if(!free(dd,mm)){toast('Esse horário acabou de ser pego.');return}b.d=dd;b.h=mm;b.ch=false;b.ad=null;S.rem=false;S.sel=null;draw();modal(confSheet(b));return}
+    S.sel=null;draw();toast('Remarcando…');api('remarcar',{id:b.id,data:dkey(dd),h:mm}).then(r=>{const n=mine();if(r&&r.ok!==false&&n){S.rem=false;draw();window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(n))}});return}
   case 'book':{
     if(mine()){toast('Você já tem um horário marcado.');return}
     if(REAL){const mm=S.sel,dd=S.cd;if(mm==null)return;S.sel=null;draw();toast('Marcando seu horário…');api('book',{data:dkey(dd),h:mm}).then(r=>{const b=mine();if(r&&r.ok!==false&&b){window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(b))}});return}
@@ -477,7 +497,7 @@ document.addEventListener('click',e=>{
     {const nb={id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);draw();modal(confSheet(nb));return}
   case 'x':shut();return;
   case 'mc':modal(`<h3>Cancelar seu horário?</h3><p>Ele volta a ficar livre pra outra pessoa.</p><div class="row"><button class="red" data-a="mcok">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
-  case 'mcok':{const b=mine();if(b){b.st='cancelado';api('cancel',{id:b.id})}shut();toast('Horário cancelado.');break}
+  case 'mcok':{S.rem=false;const b=mine();if(b){b.st='cancelado';api('cancel',{id:b.id})}shut();toast('Horário cancelado.');break}
   case 'acc':{const b=mine();if(b&&free(0,m)){const o=b.h;b.h=m;b.ad=null;api('acc',{id:b.id,m});toast(`Pronto! Seu horário passou de ${hm(o)} pra ${hm(m)}.`)}break}
   case 'wt':{const i=S.wait.findIndex(x=>x.w===S.me.w);if(i<0){S.wait.push({id:nid(),n:S.me.n,w:S.me.w,at:Date.now()});toast('Pronto! O Rogério já sabe que você está aqui.')}else S.wait.splice(i,1);api('wait');break}
   case 'out':S.me=null;if(REAL)setTimeout(refresh);break;
@@ -579,7 +599,11 @@ if(REAL){if(S.cfg)applyCfg(S.cfg);document.body.classList.add('real');if(S.cd===
 if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
 draw();if(REAL)refresh();
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})})}
+/* Puxar para baixo para atualizar (no app instalado) */
+(()=>{let y0=null,ind=null,go=false;addEventListener('touchstart',e=>{y0=(scrollY<=0&&document.getElementById('mod').hidden)?e.touches[0].clientY:null},{passive:true});
+addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0;if(dy>25){if(!ind){ind=document.createElement('div');ind.className='ptr';document.body.appendChild(ind)}go=dy>110;ind.textContent=go?'↻ Solte para atualizar':'↓ Puxe para atualizar';ind.style.opacity=Math.min(1,dy/110)}},{passive:true});
+addEventListener('touchend',()=>{if(ind){ind.remove();ind=null;if(go){go=false;location.reload()}}y0=null})})();
 </script>
 </body>
 </html>
