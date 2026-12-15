@@ -74,7 +74,7 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .stat small{display:block;font-size:12px;font-weight:600;margin-top:2px}.stat small.up{color:#0F7A3E}.stat small.dn{color:#C0392B}
 .mesl{list-style:none;padding:0;margin:14px 0 0}.mesl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #E9EDEF}.mesl li span{color:var(--mute)}.mesl li b{text-align:right}
 </style>
-<header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div><div class="pvtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Painel do Rogério</b> · só você tem acesso</span></div>
+<header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div><div class="pvtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Agenda do Rogério</b> · só você tem acesso</span></div>
 </div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
@@ -450,7 +450,7 @@ function ajSheet(){
 <button class="pri" style="width:100%">Salvar ajustes</button></form><div class="row"><button data-a="x" style="width:100%">Fechar sem salvar</button></div>`;
 }
 function pan(){
-  if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form>${REAL?'':'<p class="small">Senha da demonstração: 1234</p>'}</div>`;
+  if(!S.pin)return `<div class="card"><h2 class="hi">Agenda do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form>${REAL?'':'<p class="small">Senha da demonstração: 1234</p>'}</div>`;
   if(REAL&&!S.ld)return '<p class="small" style="text-align:center;margin:30px 0">Carregando a agenda…</p>';
   const d=S.pd;
   return days(d,'pd','pdo')+`<h2 class="dtit">${cap(dayName(d))}</h2><div class="acts">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</div>`+
