@@ -65,6 +65,7 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .ajsv{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px;align-items:center}.ajsv input{margin:4px 0}.x2{width:44px;height:44px;padding:0;border-radius:50%;color:#C0392B}
 .aj2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.aj2 label{display:block;font-size:14px;color:var(--mute)}
 .mod input[type=checkbox]{width:20px;height:20px;margin:0;padding:0;accent-color:#1DAA61}
+.hdc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.hdc b{font-size:20px}.hdc .lab{margin-bottom:2px}
 .ajck{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:15px}
 .ajd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.ajd label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:14px}
 .stat small{display:block;font-size:12px;font-weight:600;margin-top:2px}.stat small.up{color:#0F7A3E}.stat small.dn{color:#C0392B}
@@ -231,7 +232,10 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const dayName=d=>dt(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const dlabel=d=>d===0?'hoje':d===1?'amanhã':dt(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric'});
 const dshort=d=>cap(dt(d).toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))+' '+dt(d).getDate();
-const open=d=>!FOLGA.includes(dt(d).getDay());
+const espD=d=>{try{const e=S&&S.cfg&&S.cfg.esp;return e?e[dkey(d)]:null}catch(_){return null}};
+const open=d=>{const e=espD(d);return e?e[0]>=0:!FOLGA.includes(dt(d).getDay())};
+const slotsFor=d=>{const e=espD(d);if(!e||e[0]<0)return SL;const r=[],ps=(S.cfg&&S.cfg.passo)||30;for(let m=e[0];m<=e[1];m+=ps)if(!(ALM&&m>=ALM[0]&&m<ALM[1]))r.push(m);return r};
+const horaDia=d=>{const e=espD(d);if(e&&e[0]<0)return null;const l=slotsFor(d);return l.length?[e?e[0]:AB,(e?e[1]:UL)+((S.cfg&&S.cfg.passo)||30)]:null};
 const LATER=[];const mkLater=()=>{LATER.length=0;[2,3,4,5,6].filter(open).forEach(d=>LATER.push(d))};mkLater();
 const fech=()=>`<div class="card" style="text-align:center"><div class="lab" style="justify-content:center">Fechado</div><p style="margin:8px 0 0">Nesse dia o salão não abre${FOLGA.length?` (folga: ${FOLGA.map(i=>DN[i]).join(', ')})`:''}. Escolha outro dia.</p></div>`;
 const horTxt=()=>`Das ${hm(AB)} às ${hm(UL+30)}${ALM?` · almoço ${hm(ALM[0])} às ${hm(ALM[1])}`:''}${FOLGA.length?` · fechado: ${FOLGA.map(i=>DN[i]).join(', ')}`:''}`;
@@ -308,11 +312,11 @@ function cli(){
 <form id="reg"><label>Seu nome<input name="n" required autocomplete="given-name"></label><label>WhatsApp com DDD<input name="w" required inputmode="tel" placeholder="(32) 9 0000-0000"></label><button class="pri" style="width:100%">Entrar</button></form></div>`+info();
   const b=mine();let h=`<p class="small" style="margin:0">Olá,</p><h2 class="hi">${esc(S.me.n)}</h2>`+VD();
   if(b){
-    const of=b.d===0&&b.ad!=null?SL.find(m=>m>=b.ad&&m<b.h&&free(0,m)):null;
+    const of=b.d===0&&b.ad!=null?slotsFor(0).find(m=>m>=b.ad&&m<b.h&&free(0,m)):null;
     if(of!=null)h+=`<div class="card offer"><b>Abriu vaga às ${hm(of)}!</b><br>Quer adiantar seu horário das ${hm(b.h)}?<div class="row"><button data-a="acc" data-m="${of}">Sim, quero às ${hm(of)}</button></div></div>`;
     h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div>`;
     if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
-    if(b.d===0){const op=SL.filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
+    if(b.d===0){const op=slotsFor(0).filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
     h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
   }else{
     const w=S.wait.findIndex(x=>x.w===S.me.w);
@@ -322,7 +326,7 @@ function cli(){
   h+=`<div class="lab lbl">1 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
 <div class="lab lbl">2 · Escolha o horário</div>`;
   if(REAL&&!S.ld)return h+'<p class="small" style="text-align:center;margin:18px 0">Carregando a agenda…</p>'+pixBox()+info();
-  const ls=SL.filter(m=>S.cd>0||m>=NOW);
+  const ls=slotsFor(S.cd).filter(m=>S.cd>0||m>=NOW);
   h+=!open(S.cd)?fech():(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
   h+=S.sel!=null&&!b?`<button class="pri bookb" id="svc" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}</button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
   h+=pixBox();
@@ -334,7 +338,7 @@ function cands(m){
   return [...S.wait.slice().sort((a,b)=>a.at-b.at).map(x=>({k:'w',id:x.id,n:x.n,w:x.w,ch:true})),
     ...S.b.filter(x=>x.d===0&&x.st==='marcado'&&x.ad!=null&&x.ad<=m&&x.h>m).sort((a,b)=>a.at-b.at).map(x=>({k:'b',id:x.id,n:x.n,w:x.w,h:x.h,ad:x.ad,ch:x.ch}))];
 }
-const nextFree=()=>SL.find(v=>v>=NOW&&free(0,v));
+const nextFree=()=>slotsFor(0).find(v=>v>=NOW&&free(0,v));
 function encBtn(){const m=nextFree();if(m==null)return '';const n=cands(m).length;return `<button class="side" data-a="enco">Encaixe${n?`<b>${n}</b>`:''}</button>`}
 function encSheet(){
   const m=nextFree();
@@ -424,8 +428,9 @@ function pan(){
   if(REAL&&!S.ld)return '<p class="small" style="text-align:center;margin:30px 0">Carregando a agenda…</p>';
   const d=S.pd;
   return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar todos</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
-    (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${[...new Set([...SL,...S.b.filter(x=>x.d===d&&x.st!=='cancelado').map(x=>x.h)])].sort((a,b)=>a-b).map(m=>row(d,m)).join('')}</ul>`:fech())+
-    `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button> <button class="eyeb" data-a="mes">${CAL}<span>Resumo do mês</span></button>${REAL?` <button class="eyeb" data-a="aj">${GEAR}<span>Ajustes</span></button>`:''}${S.eye?caixa():''}</div>`;
+    (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${[...new Set([...slotsFor(d),...S.b.filter(x=>x.d===d&&x.st!=='cancelado').map(x=>x.h)])].sort((a,b)=>a-b).map(m=>row(d,m)).join('')}</ul>`:fech())+
+    `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button> <button class="eyeb" data-a="mes">${CAL}<span>Resumo do mês</span></button>${REAL?` <button class="eyeb" data-a="aj">${GEAR}<span>Ajustes</span></button>`:''}${S.eye?caixa():''}</div>`+
+    (REAL?(()=>{const hd=horaDia(d),e=espD(d);return `<div class="card hdc"><div><div class="lab">Horário ${d===0?'de hoje':'de '+dayName(d)}</div><b>${hd?`${hm(hd[0])} às ${hm(hd[1])}`:'Fechado'}</b>${e?'<span class="small"> · só neste dia</span>':''}</div><button class="pri" data-a="hd" data-d="${d}">Mudar</button></div>`})():'');
 }
 function draw(){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
@@ -477,6 +482,10 @@ document.addEventListener('click',e=>{
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rogerio Salao//PT','BEGIN:VEVENT',`UID:rs-${bk.id}-${ymd}@rogeriosalao`,`DTSTAMP:${tm(bk.h)}`,`DTSTART:${tm(bk.h)}`,`DTEND:${tm(bk.h+30)}`,`SUMMARY:${S.sv[bk.s].n} - Rogério Salão`,'LOCATION:Rua Joaquim Francisco Ceia\\, Lote 8\\, Quadra 12','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Seu horário no Rogério Salão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='horario-rogerio-salao.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Toque no arquivo que abriu pra salvar na agenda.')}catch(e){toast('Não deu pra salvar na agenda neste celular.')}return}
   case 'aj':modal(ajSheet());return;
+  case 'hd':{const hd=horaDia(d)||[AB,UL+30],e=espD(d);const op=(a,b,v)=>{let o='';for(let x=a;x<=b;x+=30)o+=`<option value="${x}"${x===v?' selected':''}>${hm(x)}</option>`;return o};
+    modal(`<div class="lab">Horário ${d===0?'de hoje':'de '+dayName(d)}</div><h3>${cap(dayName(d))}, ${dt(d).getDate()}/${dt(d).getMonth()+1}</h3><p class="small" style="margin:0 0 8px">Muda só este dia. Os outros dias continuam com o horário normal.</p><form id="hdf" data-d="${d}"><div class="aj2"><label>Abre às<select name="ab">${op(300,900,hd[0])}</select></label><label>Fecha às<select name="fc">${op(600,1440,hd[1])}</select></label></div><button class="pri" style="width:100%">Salvar horário deste dia</button></form><div class="col" style="margin-top:8px"><button data-a="hdx" data-d="${d}">Não vou abrir neste dia</button>${e?`<button data-a="hdn" data-d="${d}">Voltar ao horário normal</button>`:''}<button data-a="x">Fechar</button></div>`);return}
+  case 'hdx':toast('Salvando…');api('dia',{data:dkey(d),fechado:true}).then(r=>{if(r&&r.modo==='adm'&&r.ok!==false){shut();toast('Pronto: neste dia o salão fica fechado.')}});return;
+  case 'hdn':toast('Salvando…');api('dia',{data:dkey(d),limpar:true}).then(r=>{if(r&&r.modo==='adm'&&r.ok!==false){shut();toast('Voltou ao horário normal.')}});return;
   case 'ajadd':$('#ajs').insertAdjacentHTML('beforeend',svRow());$('#ajs .ajsv:last-child input').focus();return;
   case 'ajdel':t.closest('.ajsv').remove();return;
   case 'mes':if(!REAL){modal(mesSheet(DEMO_MES));return}S.mv=0;toast('Calculando o resumo…');api('mes',{volta:0}).then(r=>{if(r&&r.modo==='mes')modal(mesSheet(r.r))});return;
@@ -518,6 +527,11 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
   if(f.id==='reg'){const w=v('w').replace(/\D/g,'');if(w.length<10){toast('Confira o WhatsApp com DDD.');return}S.me={n:v('n'),w:'55'+w,k:Math.random().toString(36).slice(2,12)};if(REAL)setTimeout(refresh)}
   else if(f.id==='pin'){if(REAL){S.pin=v('p');S.ld=false;draw();api('adm').then(r=>{if(r&&r.modo==='adm')toast('Pronto, Rogério! Agenda carregada.')});return}if(v('p')!=='1234'){toast('Senha errada. Na demonstração é 1234.');return}S.pin=true}
+  else if(f.id==='hdf'){
+    const fd=new FormData(f),ab=+fd.get('ab'),fc=+fd.get('fc'),dd=+f.dataset.d;
+    if(fc<=ab){toast('O horário de fechar tem que ser depois do de abrir.');return}
+    toast('Salvando…');api('dia',{data:dkey(dd),abre:ab,ultimo:fc-((S.cfg&&S.cfg.passo)||30)}).then(r=>{if(r&&r.modo==='adm'&&r.ok!==false){shut();toast(`Pronto! Hoje: ${hm(ab)} às ${hm(fc)}.`.replace('Hoje',dd===0?'Hoje':cap(dayName(dd))))}});
+    return}
   else if(f.id==='ajf'){
     const sv=[...f.querySelectorAll('.ajsv')].map(r=>({n:r.querySelector('[name=svn]').value.trim(),p:parseFloat(r.querySelector('[name=svp]').value.replace(',','.'))||0})).filter(x=>x.n);
     if(!sv.length){toast('Coloque pelo menos um serviço.');return}
