@@ -413,7 +413,7 @@ else{
   vs[0].addEventListener('timeupdate',()=>{const v=vs[0];if(vs[1].preload==='none'&&v.duration&&v.currentTime>v.duration-8){vs[1].preload='auto';vs[1].load()}});
   vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];if(n.preload==='none'){n.preload='auto';n.load()}try{n.currentTime=0}catch(e){}go(n);n.classList.add('on');v.classList.remove('on');setTimeout(()=>{if(n.paused||n.currentTime<0.2){n.classList.remove('on');v.classList.add('on');try{v.currentTime=0}catch(e){}go(v)}},3500)}))
   let last=-1,tries=0;
-  setInterval(()=>{if(document.hidden||document.body.classList.contains('pv'))return;const v=vs.find(x=>x.classList.contains('on'));if(!v||v.ended)return;if(v.paused||v.currentTime===last){if(tries<6){tries++;if(!v.paused)try{v.load()}catch(e){}go(v)}}else tries=0;last=v.currentTime},2500);
+  setInterval(()=>{if(document.hidden||document.body.classList.contains('pv'))return;const v=vs.find(x=>x.classList.contains('on'));if(!v||v.ended)return;if(v.paused){if(tries<6){tries++;go(v)}}else if(v.currentTime===last&&v.readyState>=3){if(tries<6){tries++;go(v)}}else tries=0;last=v.currentTime},2500);
 }}
 const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
 addEventListener('hashchange',()=>{fromHash();draw()});
