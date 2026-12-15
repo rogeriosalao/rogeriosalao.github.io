@@ -1,6 +1,6 @@
 // Guarda os arquivos do app no celular pra abrir rápido e funcionar com internet fraca.
 // Ao mudar qualquer arquivo do site, troque o número da versão abaixo (v1 -> v2).
-const CACHE='rogerio-salao-v33';
+const CACHE='rogerio-salao-v34';
 const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','manifest-painel.json','icon-painel-192.png','icon-painel-512.png','hero.jpg','ferramentas.jpg','degrade.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));self.clients.claim()});

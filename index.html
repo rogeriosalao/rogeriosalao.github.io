@@ -260,7 +260,7 @@ function seed(){
 }
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=seed();else if(S.day!==today){if(REAL){S.day=today;S.cd=0;S.pd=0;S.ls={};S.b=[]}else S=seed()}
-if(REAL){S.ld=false;S.dirty=false;if(S.me&&!S.me.k)S.me.k=Math.random().toString(36).slice(2,12)}
+if(REAL){S.ld=!!(S.cfg&&S.b&&S.b.length);if(S.cfg)try{applyCfg(S.cfg)}catch(e){}S.dirty=false;if(S.me&&!S.me.k)S.me.k=Math.random().toString(36).slice(2,12)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nid=()=>++S.uid;
 const dkey=d=>{const x=dt(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
