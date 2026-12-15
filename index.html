@@ -161,6 +161,9 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .grid button.sel,.grid button.sel:hover{background:var(--gd);border-color:var(--gd);color:#fff}.grid button.sel .st{color:#fff}
 .bookb{width:100%;flex-direction:column;gap:2px;margin-top:18px;padding:14px 20px;font-size:18px}.bookb small{font-size:14px;font-weight:500;opacity:.9}
 .dtabs button{flex-direction:column;gap:1px;line-height:1.15;min-height:52px;padding:6px 8px}.dtabs small{font-size:12px;font-weight:500;opacity:.75}
+.pix{background:#F0FBF3;border:1px solid #C7EBD2;border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left}
+.pixh{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--gt);margin-bottom:6px}.pixh .ic{width:18px;height:18px}
+.pixr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}.pixr span{color:var(--mute)}.pixr b{text-align:right}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -190,6 +193,10 @@ const VERSOS=[["O Senhor é o meu pastor; nada me faltará.", "Salmos 23:1"], ["
 const vdia=()=>{const d=new Date(),k=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);let x=(k*2654435761)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return VERSOS[(x>>>0)%VERSOS.length]};
 const VD=()=>{const[t,r]=vdia();return `<div class="vd"><div class="vdl">${BOOK}Versículo do dia</div><p>“${esc(t)}”</p><span>${esc(r)}</span></div>`};
 const CAL='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+const PIX={chave:'61.419.079/0001-84',copia:'61419079000184',nome:'Rogério de Oliveira Souza',banco:'Santander'};
+const PIXI='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l4.2 4.2-4.2 4.2-4.2-4.2zM12 13.1l4.2 4.2-4.2 4.2-4.2-4.2zM2.5 12l4.2-4.2 4.2 4.2-4.2 4.2zM13.1 12l4.2-4.2 4.2 4.2-4.2 4.2z"/></svg>';
+const compMsg=()=>{const b=S.me&&S.b.filter(x=>x.w===S.me.w&&x.d===0&&(x.st==='marcado'||x.st==='atendido')).sort((a,c)=>c.h-a.h)[0];return b?`Fala, Rogério! Aqui é o ${b.n}. Fiz o Pix de ${brl(b.v||S.sv[b.s].p)} do meu ${S.sv[b.s].n.toLowerCase()} de hoje (${hm(b.h)}). Segue o comprovante:`:`Fala, Rogério!${S.me?` Aqui é o ${S.me.n}.`:''} Fiz o Pix do meu corte. Segue o comprovante:`};
+const pixBox=()=>`<div class="pix"><div class="pixh">${PIXI}Pagamento por Pix <span style="font-weight:500;color:var(--mute)">· depois do corte</span></div><div class="pixr"><span>Chave (CNPJ)</span><b>${PIX.chave}</b></div><div class="pixr"><span>Nome</span><b>${PIX.nome}</b></div><div class="pixr"><span>Banco</span><b>${PIX.banco}</b></div><button class="pri" data-a="pix" style="width:100%;margin-top:10px">Copiar chave Pix</button><a class="btn" href="${wa(RW,compMsg())}" style="width:100%;margin-top:8px;background:#fff">${IC}Enviar comprovante no WhatsApp</a><p class="small" style="margin:8px 0 0">O pagamento é feito depois do corte. Pagou? Toque no botão acima: abre o WhatsApp do Rogério com a mensagem pronta, é só anexar o print do comprovante (no clipe) e enviar.</p></div>`;
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
@@ -234,7 +241,7 @@ function modal(h,cls){const b=$('#modb');b.className='box '+(cls||'');b.innerHTM
 const shut=()=>{$('#mod').hidden=true};
 
 function info(){return `<div class="card info"><div class="lab" style="margin-bottom:6px">Visite</div><h3 style="font-size:24px;margin-bottom:12px">Rogério Salão</h3><div class="duo"><img src="ferramentas.jpg" width="640" height="640" alt="Navalha, pincel de barbear, tesoura e pente sobre bancada de madeira" loading="lazy"><img src="degrade.jpg" width="640" height="640" alt="Barbeiro fazendo o acabamento de um degradê na nuca do cliente" loading="lazy"></div>
-<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>
+<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>${pixBox()}
 <div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,S.me?`Fala, Rogério! Aqui é o ${S.me.n}.`:'Fala, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
 
 function days(sel,a,ao){
@@ -247,7 +254,7 @@ function confSheet(x){
   const sv=S.sv[x.s];
   return `<div class="cf"><div class="cfi">✓</div><h3>Horário marcado!</h3><p style="margin:4px 0 0">Te esperamos, ${esc(x.n)}.</p>
 <div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Serviço</span><b>${esc(sv.n)} · ${brl(sv.p)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
-<div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)} (${sv.n}). Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
+<p class="small" style="margin:0 0 14px">O pagamento é feito <b>depois do corte</b>, no Pix ou direto com o Rogério.</p><div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)} (${sv.n}). Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
 <p class="small" style="margin:12px 0 0">Se precisar cancelar, é só abrir o app de novo.</p></div>`;
 }
 function cli(){
@@ -392,6 +399,7 @@ document.addEventListener('click',e=>{
   case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
   case 'rw':modal(bsheet(bk));return;
   case 'cls':modal(clSheet());return;
+  case 'pix':{const ok=()=>toast('Chave Pix copiada! Cole no app do seu banco.'),no=()=>toast('Chave Pix: '+PIX.chave);try{navigator.clipboard.writeText(PIX.copia).then(ok,no)}catch(e){no()}return}
   case 'ics':{if(!bk)return;const d0=dt(bk.d),pad=n=>String(n).padStart(2,'0'),ymd=`${d0.getFullYear()}${pad(d0.getMonth()+1)}${pad(d0.getDate())}`,tm=v=>`${ymd}T${pad(v/60|0)}${pad(v%60)}00`;
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rogerio Salao//PT','BEGIN:VEVENT',`UID:rs-${bk.id}-${ymd}@rogeriosalao`,`DTSTAMP:${tm(bk.h)}`,`DTSTART:${tm(bk.h)}`,`DTEND:${tm(bk.h+30)}`,`SUMMARY:${S.sv[bk.s].n} - Rogério Salão`,'LOCATION:Rua Joaquim Francisco Ceia\\, Lote 8\\, Quadra 12','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Seu horário no Rogério Salão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='horario-rogerio-salao.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Toque no arquivo que abriu pra salvar na agenda.')}catch(e){toast('Não deu pra salvar na agenda neste celular.')}return}
