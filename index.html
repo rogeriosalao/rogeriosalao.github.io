@@ -155,6 +155,9 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .vd p{margin:6px 0 4px;font-size:18px;font-style:italic;line-height:1.4}.vd span{font-size:13px;font-weight:600;color:var(--mute)}
 .playv{position:absolute;right:16px;top:16px;z-index:1;background:rgba(11,20,26,.75);color:#fff;border:1px solid #2A3942;font-size:14px;min-height:40px}.pv .playv{display:none}
 .t2{font-size:13px;font-weight:700;color:var(--mute)}
+.cf{text-align:center}.cfi{width:64px;height:64px;border-radius:50%;background:var(--gd);color:#fff;font-size:34px;font-weight:700;display:grid;place-items:center;margin:4px auto 12px}
+.cfb{text-align:left;background:#F7F8FA;border-radius:12px;padding:6px 14px;margin:16px 0}.cfb div{padding:8px 0;border-bottom:1px solid #E9EDEF}.cfb div:last-child{border:0}.cfb span{display:block;font-size:12px;color:var(--mute)}
+.col{display:grid;gap:8px}.col .btn,.col button{width:100%}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -183,6 +186,7 @@ const BOOK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor
 const VERSOS=[["O Senhor é o meu pastor; nada me faltará.", "Salmos 23:1"], ["Tudo posso naquele que me fortalece.", "Filipenses 4:13"], ["Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.", "Salmos 37:5"], ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"], ["Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.", "Salmos 118:24"], ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"], ["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", "Provérbios 3:5"], ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"], ["Alegrai-vos sempre no Senhor; outra vez digo: alegrai-vos.", "Filipenses 4:4"], ["Buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.", "Mateus 6:33"], ["Em tudo dai graças.", "1 Tessalonicenses 5:18"], ["O choro pode durar uma noite, mas a alegria vem pela manhã.", "Salmos 30:5"], ["Eu sou o caminho, e a verdade, e a vida.", "João 14:6"], ["Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", "Romanos 8:28"], ["Se Deus é por nós, quem será contra nós?", "Romanos 8:31"], ["Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.", "Salmos 119:105"], ["Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.", "Josué 1:9"], ["Bem-aventurados os pacificadores, porque eles serão chamados filhos de Deus.", "Mateus 5:9"], ["A resposta branda desvia o furor.", "Provérbios 15:1"], ["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", "João 3:16"], ["Até aqui nos ajudou o Senhor.", "1 Samuel 7:12"], ["Aquietai-vos e sabei que eu sou Deus.", "Salmos 46:10"], ["O Senhor é a minha luz e a minha salvação; a quem temerei?", "Salmos 27:1"], ["Deleita-te também no Senhor, e ele te concederá o que deseja o teu coração.", "Salmos 37:4"], ["Os que esperam no Senhor renovarão as suas forças.", "Isaías 40:31"], ["Não temas, porque eu sou contigo.", "Isaías 41:10"], ["Eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal.", "Jeremias 29:11"], ["As suas misericórdias não têm fim; novas são cada manhã; grande é a tua fidelidade.", "Lamentações 3:22-23"], ["Deixo-vos a paz, a minha paz vos dou.", "João 14:27"], ["No mundo tereis aflições, mas tende bom ânimo; eu venci o mundo.", "João 16:33"], ["Vós sois a luz do mundo.", "Mateus 5:14"], ["Pedi, e dar-se-vos-á; buscai e encontrareis; batei, e abrir-se-vos-á.", "Mateus 7:7"], ["Eis que eu estou convosco todos os dias, até à consumação dos séculos.", "Mateus 28:20"], ["Amarás o teu próximo como a ti mesmo.", "Mateus 22:39"], ["O fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.", "Gálatas 5:22-23"], ["Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus pela oração e súplica, com ação de graças.", "Filipenses 4:6"], ["Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor.", "Colossenses 3:23"], ["Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.", "2 Timóteo 1:7"], ["Jesus Cristo é o mesmo ontem, e hoje, e eternamente.", "Hebreus 13:8"], ["Deus é amor.", "1 João 4:8"]];
 const vdia=()=>{const d=new Date(),k=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);let x=(k*2654435761)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return VERSOS[(x>>>0)%VERSOS.length]};
 const VD=()=>{const[t,r]=vdia();return `<div class="vd"><div class="vdl">${BOOK}Versículo do dia</div><p>“${esc(t)}”</p><span>${esc(r)}</span></div>`};
+const CAL='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
@@ -235,6 +239,13 @@ function days(sel,a,ao){
   (sel>=2?`<div class="dchips">${LATER.map(d=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${dshort(d)}</button>`).join('')}</div>`:'');
 }
 
+function confSheet(x){
+  const sv=S.sv[x.s];
+  return `<div class="cf"><div class="cfi">✓</div><h3>Horário marcado!</h3><p style="margin:4px 0 0">Te esperamos, ${esc(x.n)}.</p>
+<div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Serviço</span><b>${esc(sv.n)} · ${brl(sv.p)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
+<div class="col"><a class="btn pri" href="${wa(RW,`Olá, Rogério! Acabei de marcar meu horário pelo app: ${sv.n}, ${quando(x)} às ${hm(x.h)}. Meu nome é ${x.n}.`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
+<p class="small" style="margin:12px 0 0">Se precisar cancelar, é só abrir o app de novo.</p></div>`;
+}
 function cli(){
   if(!S.me)return VD()+`<div class="card"><h2 class="hi">Bem-vindo!</h2><p>Pra marcar seu horário, é só colocar seu nome e WhatsApp. Fica salvo neste celular, então na próxima vez você entra direto.</p>
 <form id="reg"><label>Seu nome<input name="n" required autocomplete="given-name"></label><label>WhatsApp com DDD<input name="w" required inputmode="tel" placeholder="(32) 9 0000-0000"></label><button class="pri" style="width:100%">Entrar</button></form></div>`+info();
@@ -245,7 +256,7 @@ function cli(){
     h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div><div>${esc(S.sv[b.s].n)} · ${brl(S.sv[b.s].p)}</div>`;
     if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
     if(b.d===0){const op=SL.filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
-    h+=`<div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
+    h+=`<div class="row"><a class="btn" href="${wa(RW,`Olá, Rogério! Sou o ${S.me.n}, marcado ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a><button data-a="ics" data-id="${b.id}">${CAL}Salvar na agenda</button></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
   }else{
     const w=S.wait.findIndex(x=>x.w===S.me.w);
     h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
@@ -357,8 +368,7 @@ document.addEventListener('click',e=>{
   case 'slok':
     shut();
     if(!free(S.cd,m)){toast('Esse horário acabou de ser pego. Escolha outro.');break}
-    S.b.push({id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()});touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);
-    toast(`Horário marcado! Te esperamos ${dlabel(S.cd)} às ${hm(m)}.`);break;
+    {const nb={id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);draw();modal(confSheet(nb));return}
   case 'x':shut();return;
   case 'mc':modal(`<h3>Cancelar seu horário?</h3><p>Ele volta a ficar livre pra outra pessoa.</p><div class="row"><button class="red" data-a="mcok">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
   case 'mcok':{const b=mine();if(b)b.st='cancelado';shut();toast('Horário cancelado.');break}
@@ -372,6 +382,9 @@ document.addEventListener('click',e=>{
   case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
   case 'rw':modal(bsheet(bk));return;
   case 'cls':modal(clSheet());return;
+  case 'ics':{if(!bk)return;const d0=dt(bk.d),pad=n=>String(n).padStart(2,'0'),ymd=`${d0.getFullYear()}${pad(d0.getMonth()+1)}${pad(d0.getDate())}`,tm=v=>`${ymd}T${pad(v/60|0)}${pad(v%60)}00`;
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rogerio Salao//PT','BEGIN:VEVENT',`UID:rs-${bk.id}-${ymd}@rogeriosalao`,`DTSTAMP:${tm(bk.h)}`,`DTSTART:${tm(bk.h)}`,`DTEND:${tm(bk.h+30)}`,`SUMMARY:${S.sv[bk.s].n} - Rogério Salão`,'LOCATION:Rua Joaquim Francisco Ceia\\, Lote 8\\, Quadra 12','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Seu horário no Rogério Salão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='horario-rogerio-salao.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Toque no arquivo que abriu pra salvar na agenda.')}catch(e){toast('Não deu pra salvar na agenda neste celular.')}return}
   case 'lemb':modal(lembSheet(d));return;
   case 'lsnd':S.ls=S.ls||{};S.ls[id]=true;save();setTimeout(()=>modal(lembSheet(d)),500);return;
   case 'clf':S.clf=t.dataset.v==='1';save();modal(clSheet());return;
