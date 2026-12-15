@@ -61,6 +61,9 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .seg button[aria-pressed=true]{background:#25D366;color:#0B141A}
 .demo{background:#FFF176;color:#3D3500;font-size:14px;padding:10px 0}
 .demo b{color:#111B21}
+.real .demo,.real .demof{display:none}
+.stat small{display:block;font-size:12px;font-weight:600;margin-top:2px}.stat small.up{color:#0F7A3E}.stat small.dn{color:#C0392B}
+.mesl{list-style:none;padding:0;margin:14px 0 0}.mesl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #E9EDEF}.mesl li span{color:var(--mute)}.mesl li b{text-align:right}
 </style>
 <header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
 </div></header>
@@ -175,14 +178,22 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
 <p class="verso">“Até aqui nos ajudou o Senhor.”<span>1 Samuel 7:12</span></p>
-<footer class="wrap small" style="padding-bottom:40px">Protótipo do app do Rogério Salão. Nesta demonstração os dados ficam só neste navegador.
-<div class="row"><button class="ghost" data-a="rs">Recomeçar demonstração</button></div></footer>
+<footer class="wrap small" style="padding-bottom:40px"><span class="demof">Protótipo do app do Rogério Salão. Nesta demonstração os dados ficam só neste navegador.</span>
+<div class="row demof"><button class="ghost" data-a="rs">Recomeçar demonstração</button></div></footer>
 <div class="mod" id="mod" hidden><div class="box" id="modb" role="dialog" aria-modal="true"></div></div>
 <div id="toast" hidden role="status"></div>
 
 <script>
 {
-const KEY='rs-demo-3',NOW=700,RW='5532991434090',SL=[];for(let m=480;m<=1110;m+=30)SL.push(m);
+/* ===== CONFIGURAÇÃO =====
+   api: endereço do App da Web do Apps Script (termina em /exec). Vazio = modo demonstração.
+   whats: WhatsApp do Rogério (55 + DDD + número). whatsTxt: como aparece na tela.
+   teste: true mostra "(número de teste)" ao lado do número. */
+const CFG={api:'',whats:'5521983203906',whatsTxt:'(21) 98320-3906',teste:false};
+const REAL=!!CFG.api;
+const nowMin=()=>{const x=new Date();return x.getHours()*60+x.getMinutes()};
+let NOW=REAL?nowMin():700;
+const KEY=REAL?'rs-app-1':'rs-demo-3',RW=CFG.whats,SL=[];for(let m=480;m<=1110;m+=30)SL.push(m);
 const today=new Date().toLocaleDateString('pt-BR');
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -207,7 +218,7 @@ const svn=x=>x&&x.s!=null&&S.sv[x.s]?S.sv[x.s].n:'';
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
-const OFF=new Date().getDay()===1?1:0;
+const OFF=!REAL&&new Date().getDay()===1?1:0;
 const dt=d=>{const x=new Date();x.setDate(x.getDate()+d+OFF);return x};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const dayName=d=>dt(d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -218,6 +229,7 @@ const LATER=[2,3,4,5,6].filter(open);
 const FECH='<div class="card" style="text-align:center"><div class="lab" style="justify-content:center">Fechado</div><p style="margin:8px 0 0">Às segundas-feiras o salão não abre. Escolha outro dia.</p></div>';
 
 function seed(){
+  if(REAL)return{day:today,sv:[],b:[],cl:{},wait:[],me:null,pin:false,view:'c',cd:0,cs:0,pd:0,eye:false,clf:true,sent:{},tk:'',mt:'',uid:300};
   const sv=[['Corte',35],['Barba',25],['Corte + barba',55],['Pezinho',15],['Sobrancelha',10]].map(([n,p])=>({n,p}));
   const b=[];let i=1;
   const add=(d,h,n,s,st,x={})=>{b.push({id:i,d,h,n,w:'55329000000'+String(i).padStart(2,'0'),s,st,v:st==='atendido'?sv[s].p:0,at:i,...x});i++};
@@ -235,9 +247,27 @@ function seed(){
   return{day:today,sv,b,cl,wait:[{id:99,n:'Fernando',w:'5532900000099',at:1}],me:null,pin:false,view:'c',cd:0,cs:0,pd:0,eye:false,clf:true,sent:{},tk:'',mt:'',uid:300};
 }
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||S.day!==today)S=seed();
+if(!S)S=seed();else if(S.day!==today){if(REAL){S.day=today;S.cd=0;S.pd=0;S.ls={};S.b=[]}else S=seed()}
+if(REAL){S.ld=false;S.dirty=false;if(S.me&&!S.me.k)S.me.k=Math.random().toString(36).slice(2,12)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nid=()=>++S.uid;
+const dkey=d=>{const x=dt(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function apply(r){
+  if(!r)return;
+  if(r.modo==='adm'){S.sv=r.sv;S.b=r.b;S.cl=r.cl;S.wait=r.wait;S.ld=true}
+  else if(r.modo==='pub'){S.sv=r.sv;S.b=[...r.ocupados.map((x,i)=>({id:-1-i,d:x.d,h:x.h,n:'',w:'',s:null,st:'marcado',v:0,at:0})),...r.meus];S.wait=r.fila;S.cl={};S.ld=true}
+  else if(r.modo==='pin'){S.pin=false;S.ld=true}
+}
+async function api(a,p){
+  if(!REAL)return null;
+  const body=Object.assign({a,pin:S.pin||'',w:S.me?S.me.w:'',k:S.me?S.me.k:'',n:S.me?S.me.n:''},p||{});
+  let r=null;
+  try{const res=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});r=await res.json();apply(r);if(r.ok===false&&r.msg)toast(r.msg)}
+  catch(e){toast('Sem conexão com a agenda. Confira a internet e tente de novo.')}
+  if($('#mod').hidden)draw();else S.dirty=true;
+  return r;
+}
+const refresh=()=>{if(!REAL)return;if(S.view==='p'){if(S.pin)return api('adm')}else return api('pub')};
 const at=(d,m)=>S.b.find(x=>x.d===d&&x.h===m&&x.st!=='cancelado');
 const free=(d,m)=>open(d)&&!at(d,m)&&(d>0||m>=NOW);
 const touch=(n,w)=>{if(!w||w.length<12)return;S.cl=S.cl||{};if(!S.cl[w])S.cl[w]={n,vis:0,since:dt(0).getFullYear(),fiel:false}};
@@ -245,10 +275,10 @@ const fiel=w=>!!(S.cl&&S.cl[w]&&S.cl[w].fiel);
 const mine=()=>S.me&&S.b.find(x=>x.w===S.me.w&&x.st==='marcado');
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,3800)}
 function modal(h,cls){const b=$('#modb');b.className='box '+(cls||'');b.innerHTML=h;$('#mod').hidden=false;const f=b.querySelector('input,button');if(f)f.focus()}
-const shut=()=>{$('#mod').hidden=true};
+const shut=()=>{$('#mod').hidden=true;if(S.dirty){S.dirty=false;draw()}};
 
 function info(){return `<div class="card info"><div class="lab" style="margin-bottom:6px">Visite</div><h3 style="font-size:24px;margin-bottom:12px">Rogério Salão</h3><div class="duo"><img src="ferramentas.jpg" width="640" height="640" alt="Navalha, pincel de barbear, tesoura e pente sobre bancada de madeira" loading="lazy"><img src="degrade.jpg" width="640" height="640" alt="Barbeiro fazendo o acabamento de um degradê na nuca do cliente" loading="lazy"></div>
-<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>
+<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: ${CFG.whatsTxt}${CFG.teste?' <span class="small">(número de teste)</span>':''}</p>
 <div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,S.me?`Fala, Rogério! Aqui é o ${S.me.n}.`:'Fala, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
 
 function days(sel,a,ao){
@@ -281,6 +311,7 @@ function cli(){
   if(S.sel!=null&&!free(S.cd,S.sel))S.sel=null;
   h+=`<div class="lab lbl">1 · Escolha o dia</div>${days(S.cd,'cd','cdo')}<p class="small">${cap(dayName(S.cd))}</p>
 <div class="lab lbl">2 · Escolha o horário</div>`;
+  if(REAL&&!S.ld)return h+'<p class="small" style="text-align:center;margin:18px 0">Carregando a agenda…</p>'+pixBox()+info();
   const ls=SL.filter(m=>S.cd>0||m>=NOW);
   h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
   h+=S.sel!=null&&!b?`<button class="pri bookb" id="svc" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}</button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
@@ -334,7 +365,7 @@ function caixa(){
   const mx=Math.max(1,...per.map(x=>x.v));
   return `<div class="stat"><div>Atendimentos hoje<b>${a.length}</b></div><div>Total de hoje<b>${brl(tot)}</b></div><div>Faltas<b>${t.filter(x=>x.st==='faltou').length}</b></div><div>Ainda na agenda<b>${t.filter(x=>x.st==='marcado').length}</b></div></div>
 <div class="lab lbl" style="margin-top:20px">Por serviço</div>${per.map(x=>`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(x.n)} · ${x.q}×</span><b>${brl(x.v)}</b></div><div class="bar" style="width:${x.v/mx*100}%"></div></div>`).join('')||'<p class="small">Nenhum atendimento ainda.</p>'}
-<p class="small">Na versão de verdade dá pra ver também a semana e o mês.</p>`;
+${REAL?'':'<p class="small">Na versão de verdade dá pra ver também a semana e o mês.</p>'}`;
 }
 function clSheet(){
   const all=Object.entries(S.cl||{}).sort((a,b)=>b[1].vis-a[1].vis),f=all.filter(([,c])=>c.fiel),list=S.clf?f:all;
@@ -354,12 +385,24 @@ function msgSheet(){
 <ul class="cll">${f.map(([w,c])=>`<li>${S.sent[w]?'<span class="st ok ck">✓</span>':`<span class="stb on">${STAR}</span>`}<div><b>${esc(c.n)}</b><div class="small">${S.sent[w]?'Enviada':'Ainda não enviada'}</div></div><a class="btn${S.sent[w]?'':' pri'}" data-a="snd" data-w="${w}" href="${wa(w,(S.mt||'').replace(/\{nome\}/g,c.n))}">${IC}Enviar</a></li>`).join('')}</ul>
 <div class="row"><button data-a="cpy">Copiar os números (pra criar um grupo)</button><button data-a="cls">Voltar</button></div>`;
 }
+const DEMO_MES={nomeMes:'novembro',nomeAnt:'outubro',atend:142,atendAnt:127,fat:5430,fatAnt:4890,faltas:6,taxaFalta:4,cancel:9,novos:18,servTop:{n:'Corte',q:78},diaTop:'sábado',horaTop:'09:00',top:[{n:'Pedro',q:5},{n:'Lucas',q:4},{n:'Rafael',q:4}],sumidos:[{n:'Antônio',w:'5532900000001',dias:52},{n:'Bruno',w:'5532900000004',dias:61}]};
+const pctT=(a,b,n)=>b?`<small class="${a>=b?'up':'dn'}">${a>=b?'▲':'▼'} ${Math.abs(Math.round((a-b)/b*100))}% vs ${n}</small>`:'';
+function mesSheet(r){
+  const vt=S.mv||0;
+  return `<div class="lab">Resumo do mês</div><h3>${cap(r.nomeMes)}</h3>`+
+  (REAL?`<div class="tabs" style="margin:10px 0 0"><button data-a="mesv" data-v="0" aria-pressed="${vt===0}">Este mês</button><button data-a="mesv" data-v="1" aria-pressed="${vt===1}">Mês passado</button></div>`:'<p class="small" style="margin:2px 0 0">Exemplo com números fictícios.</p>')+
+  `<div class="stat"><div>Atendimentos<b>${r.atend}</b>${pctT(r.atend,r.atendAnt,r.nomeAnt)}</div><div>Faturamento<b>${brl(r.fat)}</b>${pctT(r.fat,r.fatAnt,r.nomeAnt)}</div><div>Faltas<b>${r.faltas}</b>${r.taxaFalta?`<small>${r.taxaFalta}% dos horários</small>`:''}</div><div>Clientes novos<b>${r.novos}</b></div></div>`+
+  `<ul class="mesl">${r.servTop?`<li><span>Serviço mais feito</span><b>${esc(r.servTop.n)} (${r.servTop.q})</b></li>`:''}${r.diaTop?`<li><span>Dia mais cheio</span><b>${cap(r.diaTop)}</b></li>`:''}${r.horaTop?`<li><span>Horário mais procurado</span><b>${r.horaTop}</b></li>`:''}${r.top.length?`<li><span>Clientes do mês</span><b>${r.top.map(x=>esc(x.n)+' ('+x.q+')').join(', ')}</b></li>`:''}</ul>`+
+  (r.sumidos.length?`<div class="lab lbl" style="margin-top:18px">Clientes que sumiram</div><p class="small" style="margin:0 0 6px">Não aparecem há mais de 45 dias. Que tal mandar um oi?</p><ul class="cll">${r.sumidos.map(x=>`<li><span class="t2">${x.dias}d</span><div><b>${esc(x.n)}</b><div class="small">Sem vir há ${x.dias} dias</div></div><a class="btn pri" href="${wa(x.w,`Fala, ${x.n}! Aqui é o Rogério Barbeiro. Faz um tempinho que você não aparece por aqui. Bora dar um trato no visual? Marca seu horário aqui: ${SITE}`)}">${IC}Chamar</a></li>`).join('')}</ul>`:'')+
+  `<div class="row"><button data-a="x">Fechar</button></div>`;
+}
 function pan(){
-  if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form><p class="small">Senha da demonstração: 1234</p></div>`;
+  if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form>${REAL?'':'<p class="small">Senha da demonstração: 1234</p>'}</div>`;
+  if(REAL&&!S.ld)return '<p class="small" style="text-align:center;margin:30px 0">Carregando a agenda…</p>';
   const d=S.pd;
   return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar todos</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
     (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
-    `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
+    `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button> <button class="eyeb" data-a="mes">${CAL}<span>Resumo do mês</span></button>${S.eye?caixa():''}</div>`;
 }
 function draw(){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
@@ -372,7 +415,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-a]');if(!t||t.tagName==='SELECT')return;
   const a=t.dataset.a,id=+t.dataset.id,m=+t.dataset.m,d=+t.dataset.d,bk=S.b.find(x=>x.id===id);
   switch(a){
-  case 'view':S.view=t.dataset.v;try{history.replaceState(null,'',S.view==='p'?'#painel':'#cliente')}catch(e){}break;
+  case 'view':S.view=t.dataset.v;try{history.replaceState(null,'',S.view==='p'?'#painel':'#cliente')}catch(e){}if(REAL){S.ld=false;setTimeout(refresh)}break;
   case 'sv':S.cs=+t.dataset.i;break;
   case 'cd':S.cd=d;S.sel=null;break;
   case 'cdo':S.cd=LATER[0];S.sel=null;break;
@@ -380,12 +423,13 @@ document.addEventListener('click',e=>{
   case 'pdo':S.pd=LATER[0];break;
   case 'eye':S.eye=!S.eye;break;
   case 'enco':modal(encSheet(),'beige');return;
-  case 'cheg':{const b=mine();if(b)b.ch=true;toast('Pronto! O Rogério já sabe que você chegou.');break}
+  case 'cheg':{const b=mine();if(b){b.ch=true;api('cheg',{id:b.id})}toast('Pronto! O Rogério já sabe que você chegou.');break}
   case 'sl':
     if(mine()){toast('Você já tem um horário marcado.');return}
     S.sel=m;draw();setTimeout(()=>{const el=document.getElementById('svc');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);return;
   case 'book':{
     if(mine()){toast('Você já tem um horário marcado.');return}
+    if(REAL){const mm=S.sel,dd=S.cd;if(mm==null)return;S.sel=null;draw();toast('Marcando seu horário…');api('book',{data:dkey(dd),h:mm}).then(r=>{const b=mine();if(r&&r.ok!==false&&b){window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(b))}});return}
     const mm=S.sel;if(mm==null||!free(S.cd,mm)){S.sel=null;toast('Esse horário acabou de ser pego. Escolha outro.');break}
     const nb={id:nid(),d:S.cd,h:mm,n:S.me.n,w:S.me.w,s:null,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);S.sel=null;draw();window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(nb));return}
   case 'slok':
@@ -394,25 +438,27 @@ document.addEventListener('click',e=>{
     {const nb={id:nid(),d:S.cd,h:m,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);draw();modal(confSheet(nb));return}
   case 'x':shut();return;
   case 'mc':modal(`<h3>Cancelar seu horário?</h3><p>Ele volta a ficar livre pra outra pessoa.</p><div class="row"><button class="red" data-a="mcok">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
-  case 'mcok':{const b=mine();if(b)b.st='cancelado';shut();toast('Horário cancelado.');break}
-  case 'acc':{const b=mine();if(b&&free(0,m)){const o=b.h;b.h=m;b.ad=null;toast(`Pronto! Seu horário passou de ${hm(o)} pra ${hm(m)}.`)}break}
-  case 'wt':{const i=S.wait.findIndex(x=>x.w===S.me.w);if(i<0){S.wait.push({id:nid(),n:S.me.n,w:S.me.w,at:Date.now()});toast('Pronto! O Rogério já sabe que você está aqui.')}else S.wait.splice(i,1);break}
-  case 'out':S.me=null;break;
+  case 'mcok':{const b=mine();if(b){b.st='cancelado';api('cancel',{id:b.id})}shut();toast('Horário cancelado.');break}
+  case 'acc':{const b=mine();if(b&&free(0,m)){const o=b.h;b.h=m;b.ad=null;api('acc',{id:b.id,m});toast(`Pronto! Seu horário passou de ${hm(o)} pra ${hm(m)}.`)}break}
+  case 'wt':{const i=S.wait.findIndex(x=>x.w===S.me.w);if(i<0){S.wait.push({id:nid(),n:S.me.n,w:S.me.w,at:Date.now()});toast('Pronto! O Rogério já sabe que você está aqui.')}else S.wait.splice(i,1);api('wait');break}
+  case 'out':S.me=null;if(REAL)setTimeout(refresh);break;
   case 'ok':modal(`<h3>${esc(bk.n)} foi atendido</h3><p>Qual serviço foi feito?</p>${S.sv.map((s,i)=>`<button style="width:100%;margin-bottom:8px;justify-content:space-between" data-a="okv" data-id="${id}" data-i="${i}"><span>${esc(s.n)}</span><span>${brl(s.p)}</span></button>`).join('')}<button data-a="x" style="width:100%">Voltar</button>`);return;
-  case 'okv':bk.st='atendido';if(S.cl&&S.cl[bk.w])S.cl[bk.w].vis++;bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);break;
-  case 'ft':shut();bk.st='faltou';bk.ad=null;break;
+  case 'okv':bk.st='atendido';if(S.cl&&S.cl[bk.w])S.cl[bk.w].vis++;bk.s=+t.dataset.i;bk.v=S.sv[bk.s].p;bk.ad=null;shut();toast(`${bk.n}: ${brl(bk.v)} lançado no resumo do dia.`);api('ok',{id,s:bk.s});break;
+  case 'ft':shut();bk.st='faltou';bk.ad=null;api('ft',{id});break;
   case 'cc':modal(`<h3>Cancelar o horário de ${esc(bk.n)}?</h3><p>O horário das ${hm(bk.h)} volta a ficar livre.</p><div class="row"><button class="red" data-a="ccok" data-id="${id}">Sim, cancelar</button><button data-a="x">Voltar</button></div>`);return;
-  case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
+  case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');api('cc',{id});break;
   case 'rw':modal(bsheet(bk));return;
   case 'cls':modal(clSheet());return;
   case 'pix':{const ok=()=>toast('Chave Pix copiada! Cole no app do seu banco.'),no=()=>toast('Chave Pix: '+PIX.chave);try{navigator.clipboard.writeText(PIX.copia).then(ok,no)}catch(e){no()}return}
   case 'ics':{if(!bk)return;const d0=dt(bk.d),pad=n=>String(n).padStart(2,'0'),ymd=`${d0.getFullYear()}${pad(d0.getMonth()+1)}${pad(d0.getDate())}`,tm=v=>`${ymd}T${pad(v/60|0)}${pad(v%60)}00`;
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rogerio Salao//PT','BEGIN:VEVENT',`UID:rs-${bk.id}-${ymd}@rogeriosalao`,`DTSTAMP:${tm(bk.h)}`,`DTSTART:${tm(bk.h)}`,`DTEND:${tm(bk.h+30)}`,`SUMMARY:${S.sv[bk.s].n} - Rogério Salão`,'LOCATION:Rua Joaquim Francisco Ceia\\, Lote 8\\, Quadra 12','BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Seu horário no Rogério Salão','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='horario-rogerio-salao.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Toque no arquivo que abriu pra salvar na agenda.')}catch(e){toast('Não deu pra salvar na agenda neste celular.')}return}
+  case 'mes':if(!REAL){modal(mesSheet(DEMO_MES));return}S.mv=0;toast('Calculando o resumo…');api('mes',{volta:0}).then(r=>{if(r&&r.modo==='mes')modal(mesSheet(r.r))});return;
+  case 'mesv':S.mv=+t.dataset.v;api('mes',{volta:S.mv}).then(r=>{if(r&&r.modo==='mes')modal(mesSheet(r.r))});return;
   case 'lemb':modal(lembSheet(d));return;
   case 'lsnd':S.ls=S.ls||{};S.ls[id]=true;save();setTimeout(()=>modal(lembSheet(d)),500);return;
   case 'clf':S.clf=t.dataset.v==='1';save();modal(clSheet());return;
-  case 'fiel':{const c=S.cl[t.dataset.w];if(c){c.fiel=!c.fiel;toast(c.fiel?`${c.n} agora é cliente fiel ⭐`:`Selo tirado de ${c.n}.`)}draw();modal(t.dataset.r==='cl'?clSheet():bsheet(bk));return}
+  case 'fiel':{const c=S.cl[t.dataset.w];if(c){api('fiel',{cw:t.dataset.w});c.fiel=!c.fiel;toast(c.fiel?`${c.n} agora é cliente fiel ⭐`:`Selo tirado de ${c.n}.`)}draw();modal(t.dataset.r==='cl'?clSheet():bsheet(bk));return}
   case 'msg':if(!S.mt){S.tk='natal';S.mt=TPL.natal}modal(msgSheet());return;
   case 'tpl':S.tk=t.dataset.k;S.mt=TPL[S.tk];save();modal(msgSheet());return;
   case 'snd':S.sent[t.dataset.w]=true;save();setTimeout(()=>modal(msgSheet()),500);return;
@@ -421,14 +467,15 @@ document.addEventListener('click',e=>{
     try{navigator.clipboard.writeText(ns).then(()=>toast('Números copiados! Cole no WhatsApp pra criar o grupo.'),fb)}catch(e){fb()}return}
   case 'bl':modal(`<div class="lab">${cap(dlabel(bk.d))} · ${hm(bk.h)}</div><h3>Horário bloqueado</h3><p>${esc(bk.n)}</p><div class="row"><button class="pri" data-a="lb" data-id="${bk.id}">Liberar horário</button><button data-a="x">Fechar</button></div>`);return;
   case 'lv':modal(`<h3>${hm(m)} · ${dlabel(d)}</h3><p>Esse horário está livre. O que você quer fazer?</p><div class="row"><button class="pri" data-a="nw" data-d="${d}" data-m="${m}">Marcar um cliente</button><button data-a="bk" data-d="${d}" data-m="${m}">Bloquear horário</button></div><div class="row"><button data-a="x">Voltar</button></div>`);return;
-  case 'bk':shut();S.b.push({id:nid(),d,h:m,n:'Bloqueado',w:'',s:0,st:'bloqueado',v:0,at:0});break;
-  case 'lb':shut();S.b=S.b.filter(x=>x.id!==id);break;
+  case 'bk':shut();S.b.push({id:nid(),d,h:m,n:'Bloqueado',w:'',s:0,st:'bloqueado',v:0,at:0});api('bk',{data:dkey(d),h:m});break;
+  case 'lb':shut();S.b=S.b.filter(x=>x.id!==id);api('lb',{id});break;
   case 'nw':modal(`<h3>Marcar às ${hm(m)}</h3><p class="small">Pra quem pediu por telefone ou pessoalmente.</p><form id="nwf" data-d="${d}" data-m="${m}"><label>Nome<input name="n" required></label><label>WhatsApp (opcional)<input name="w" inputmode="tel"></label><label>Serviço<select name="s">${S.sv.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('')}</select></label><div class="row"><button class="pri">Marcar</button><button type="button" data-a="x">Voltar</button></div></form>`);return;
   case 'enc':
     shut();
     if(!free(0,m))break;
     if(t.dataset.k==='w'){const w=S.wait.find(x=>x.id===id);if(!w)break;S.wait=S.wait.filter(x=>x.id!==id);S.b.push({id:nid(),d:0,h:m,n:w.n,w:w.w,s:0,st:'marcado',v:0,at:Date.now(),ch:true});toast(`${w.n} encaixado às ${hm(m)}.`)}
     else if(bk){const o=bk.h;bk.h=m;bk.ad=null;toast(`${bk.n} passou pra ${hm(m)}. O horário das ${hm(o)} ficou livre.`)}
+    api('enc',{tipo:t.dataset.k,id,m});
     break;
   case 'rs':S=seed();shut();toast('Demonstração recomeçada.');break;
   default:return;
@@ -438,14 +485,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id!=='mtx')return;S.mt=e.target.value;save();document.querySelectorAll('[data-a=snd]').forEach(a=>{const c=S.cl[a.dataset.w];if(c)a.href=wa(a.dataset.w,S.mt.replace(/\{nome\}/g,c.n))})});
 document.addEventListener('change',e=>{
   if(e.target.dataset.a!=='ad')return;const b=mine();if(!b)return;
-  b.ad=e.target.value===''?null:+e.target.value;draw();
+  b.ad=e.target.value===''?null:+e.target.value;draw();api('adiant',{id:b.id,ad:b.ad});
   toast(b.ad==null?'Ok, você fica no seu horário.':'Combinado! Se abrir vaga a partir das '+hm(b.ad)+', aparece aqui pra você.');
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,v=n=>(f.elements[n]?.value||'').trim();
-  if(f.id==='reg'){const w=v('w').replace(/\D/g,'');if(w.length<10){toast('Confira o WhatsApp com DDD.');return}S.me={n:v('n'),w:'55'+w}}
-  else if(f.id==='pin'){if(v('p')!=='1234'){toast('Senha errada. Na demonstração é 1234.');return}S.pin=true}
-  else if(f.id==='nwf'){touch(v('n'),'55'+v('w').replace(/\D/g,''));S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.')}
+  if(f.id==='reg'){const w=v('w').replace(/\D/g,'');if(w.length<10){toast('Confira o WhatsApp com DDD.');return}S.me={n:v('n'),w:'55'+w,k:Math.random().toString(36).slice(2,12)};if(REAL)setTimeout(refresh)}
+  else if(f.id==='pin'){if(REAL){S.pin=v('p');S.ld=false;draw();api('adm').then(r=>{if(r&&r.modo==='adm')toast('Pronto, Rogério! Agenda carregada.')});return}if(v('p')!=='1234'){toast('Senha errada. Na demonstração é 1234.');return}S.pin=true}
+  else if(f.id==='nwf'){touch(v('n'),'55'+v('w').replace(/\D/g,''));S.b.push({id:nid(),d:+f.dataset.d,h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s'),st:'marcado',v:0,at:Date.now()});shut();toast('Horário marcado.');api('nw',{data:dkey(+f.dataset.d),h:+f.dataset.m,n:v('n'),w:'55'+v('w').replace(/\D/g,''),s:+v('s')})}
   draw();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='Enter'&&e.target.matches('li[data-a]'))e.target.click()});
@@ -464,9 +511,10 @@ const start=()=>{
 start();
 }
 const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
-addEventListener('hashchange',()=>{fromHash();draw()});
+addEventListener('hashchange',()=>{fromHash();if(REAL)S.ld=false;draw();if(REAL)refresh()});
+if(REAL){document.body.classList.add('real');if(S.cd===0&&!open(0))S.cd=1;if(S.pd===0&&!open(0))S.pd=1;setInterval(()=>{if(document.hidden)return;NOW=nowMin();if($('#mod').hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){NOW=nowMin();refresh()}})}
 if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
-draw();
+draw();if(REAL)refresh();
 }
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
