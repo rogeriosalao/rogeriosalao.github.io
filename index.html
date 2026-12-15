@@ -232,7 +232,7 @@ const shut=()=>{$('#mod').hidden=true};
 
 function info(){return `<div class="card info"><div class="lab" style="margin-bottom:6px">Visite</div><h3 style="font-size:24px;margin-bottom:12px">Rogério Salão</h3><div class="duo"><img src="ferramentas.jpg" width="640" height="640" alt="Navalha, pincel de barbear, tesoura e pente sobre bancada de madeira" loading="lazy"><img src="degrade.jpg" width="640" height="640" alt="Barbeiro fazendo o acabamento de um degradê na nuca do cliente" loading="lazy"></div>
 <p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>
-<div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,'Olá, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
+<div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,S.me?`Fala, Rogério! Aqui é o ${S.me.n}.`:'Fala, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
 
 function days(sel,a,ao){
   return `<div class="tabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}</button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">${a==='cd'?'Outro dia':'Próximos dias'}</button></div>`+
@@ -243,7 +243,7 @@ function confSheet(x){
   const sv=S.sv[x.s];
   return `<div class="cf"><div class="cfi">✓</div><h3>Horário marcado!</h3><p style="margin:4px 0 0">Te esperamos, ${esc(x.n)}.</p>
 <div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Serviço</span><b>${esc(sv.n)} · ${brl(sv.p)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
-<div class="col"><a class="btn pri" href="${wa(RW,`Olá, Rogério! Acabei de marcar meu horário pelo app: ${sv.n}, ${quando(x)} às ${hm(x.h)}. Meu nome é ${x.n}.`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
+<div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)} (${sv.n}). Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
 <p class="small" style="margin:12px 0 0">Se precisar cancelar, é só abrir o app de novo.</p></div>`;
 }
 function cli(){
@@ -256,7 +256,7 @@ function cli(){
     h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div><div>${esc(S.sv[b.s].n)} · ${brl(S.sv[b.s].p)}</div>`;
     if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
     if(b.d===0){const op=SL.filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
-    h+=`<div class="row"><a class="btn" href="${wa(RW,`Olá, Rogério! Sou o ${S.me.n}, marcado ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a><button data-a="ics" data-id="${b.id}">${CAL}Salvar na agenda</button></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
+    h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)} (${S.sv[b.s].n}).`)}">${IC}Falar com o Rogério</a><button data-a="ics" data-id="${b.id}">${CAL}Salvar na agenda</button></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
   }else{
     const w=S.wait.findIndex(x=>x.w===S.me.w);
     h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
