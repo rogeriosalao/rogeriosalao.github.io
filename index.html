@@ -260,7 +260,7 @@ function seed(){
 }
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=seed();else if(S.day!==today){if(REAL){S.day=today;S.cd=0;S.pd=0;S.ls={};S.b=[]}else S=seed()}
-if(REAL){S.ld=!!(S.cfg&&S.b&&S.b.length);if(S.cfg)try{applyCfg(S.cfg)}catch(e){}S.dirty=false;if(S.me&&!S.me.k)S.me.k=Math.random().toString(36).slice(2,12)}
+if(REAL){S.ld=false;if(S.cfg)try{applyCfg(S.cfg)}catch(e){}S.dirty=false;if(S.me&&!S.me.k)S.me.k=Math.random().toString(36).slice(2,12)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nid=()=>++S.uid;
 const dkey=d=>{const x=dt(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -268,8 +268,8 @@ function applyCfg(c){if(!c)return;S.cfg=c;AB=c.abre;UL=c.ultimo;FOLGA=c.folga||[
 function apply(r){
   if(!r)return;
   if(r.cfg)applyCfg(r.cfg);
-  if(r.modo==='adm'){S.sv=r.sv;S.b=r.b;S.cl=r.cl;S.wait=r.wait;S.ld=true}
-  else if(r.modo==='pub'){S.sv=r.sv;S.b=[...r.ocupados.map((x,i)=>({id:-1-i,d:x.d,h:x.h,n:'',w:'',s:null,st:'marcado',v:0,at:0})),...r.meus];S.wait=r.fila;S.cl={};S.ld=true}
+  if(r.modo==='adm'){S.sv=r.sv;S.b=r.b;S.cl=r.cl;S.wait=r.wait;S.ld=true;S.lk=today+'|adm'}
+  else if(r.modo==='pub'){S.sv=r.sv;S.b=[...r.ocupados.map((x,i)=>({id:-1-i,d:x.d,h:x.h,n:'',w:'',s:null,st:'marcado',v:0,at:0})),...r.meus];S.wait=r.fila;S.cl={};S.ld=true;S.lk=today+'|pub'}
   else if(r.modo==='pin'){S.pin=false;S.ld=true}
 }
 async function api(a,p){
@@ -561,7 +561,8 @@ const start=()=>{
 };
 start();
 }
-const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
+const fromHash=()=>{S.view=location.hash==='#painel'?'p':'c'};fromHash();
+if(REAL&&S.lk===today+'|'+(S.view==='p'?(S.pin?'adm':'x'):'pub'))S.ld=true;
 addEventListener('hashchange',()=>{fromHash();if(REAL)S.ld=false;draw();if(REAL)refresh()});
 if(REAL){if(S.cfg)applyCfg(S.cfg);document.body.classList.add('real');if(S.cd===0&&!open(0))S.cd=1;if(S.pd===0&&!open(0))S.pd=1;setInterval(()=>{if(document.hidden)return;NOW=nowMin();if($('#mod').hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){NOW=nowMin();refresh()}})}
 if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
