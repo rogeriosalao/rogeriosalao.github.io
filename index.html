@@ -195,8 +195,9 @@ const VD=()=>{const[t,r]=vdia();return `<div class="vd"><div class="vdl">${BOOK}
 const CAL='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
 const PIX={chave:'61.419.079/0001-84',copia:'61419079000184',nome:'Rogério de Oliveira Souza',banco:'Santander'};
 const PIXI='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l4.2 4.2-4.2 4.2-4.2-4.2zM12 13.1l4.2 4.2-4.2 4.2-4.2-4.2zM2.5 12l4.2-4.2 4.2 4.2-4.2 4.2zM13.1 12l4.2-4.2 4.2 4.2-4.2 4.2z"/></svg>';
-const compMsg=()=>{const b=S.me&&S.b.filter(x=>x.w===S.me.w&&x.d===0&&(x.st==='marcado'||x.st==='atendido')).sort((a,c)=>c.h-a.h)[0];return b?`Fala, Rogério! Aqui é o ${b.n}. Fiz o Pix de ${brl(b.v||S.sv[b.s].p)} do meu ${S.sv[b.s].n.toLowerCase()} de hoje (${hm(b.h)}). Segue o comprovante:`:`Fala, Rogério!${S.me?` Aqui é o ${S.me.n}.`:''} Fiz o Pix do meu corte. Segue o comprovante:`};
+const compMsg=()=>{const b=S.me&&S.b.filter(x=>x.w===S.me.w&&x.d===0&&(x.st==='marcado'||x.st==='atendido')).sort((a,c)=>c.h-a.h)[0];return b?`Fala, Rogério! Aqui é o ${b.n}. Fiz o Pix${b.st==='atendido'&&b.v?' de '+brl(b.v):''} do meu ${(svn(b)||'corte').toLowerCase()} de hoje (${hm(b.h)}). Segue o comprovante:`:`Fala, Rogério!${S.me?` Aqui é o ${S.me.n}.`:''} Fiz o Pix do meu corte. Segue o comprovante:`};
 const pixBox=()=>`<div class="pix"><div class="pixh">${PIXI}Pagamento por Pix <span style="font-weight:500;color:var(--mute)">· depois do corte</span></div><div class="pixr"><span>Chave (CNPJ)</span><b>${PIX.chave}</b></div><div class="pixr"><span>Nome</span><b>${PIX.nome}</b></div><div class="pixr"><span>Banco</span><b>${PIX.banco}</b></div><button class="pri" data-a="pix" style="width:100%;margin-top:10px">Copiar chave Pix</button><a class="btn" href="${wa(RW,compMsg())}" style="width:100%;margin-top:8px;background:#fff">${IC}Enviar comprovante no WhatsApp</a><p class="small" style="margin:8px 0 0">O pagamento é feito depois do corte. Pagou? Toque no botão acima: abre o WhatsApp do Rogério com a mensagem pronta, é só anexar o print do comprovante (no clipe) e enviar.</p></div>`;
+const svn=x=>x&&x.s!=null&&S.sv[x.s]?S.sv[x.s].n:'';
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const wa=(w,t)=>'https://wa.me/'+w+'?text='+encodeURIComponent(t);
@@ -251,10 +252,9 @@ function days(sel,a,ao){
 }
 
 function confSheet(x){
-  const sv=S.sv[x.s];
   return `<div class="cf"><div class="cfi">✓</div><h3>Horário marcado!</h3><p style="margin:4px 0 0">Te esperamos, ${esc(x.n)}.</p>
-<div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Serviço</span><b>${esc(sv.n)} · ${brl(sv.p)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
-<p class="small" style="margin:0 0 14px">O pagamento é feito <b>depois do corte</b>, no Pix ou direto com o Rogério.</p><div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)} (${sv.n}). Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="ics" data-id="${x.id}">${CAL}Salvar na agenda do celular</button><button data-a="x">Fechar</button></div>
+<div class="cfb"><div><span>Quando</span><b>${cap(dlabel(x.d))} às ${hm(x.h)}</b></div><div><span>Onde</span><b>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</b></div></div>
+<p class="small" style="margin:0 0 14px">O pagamento é feito <b>depois do corte</b>, no Pix ou direto com o Rogério.</p><div class="col"><a class="btn pri" href="${wa(RW,`Fala, Rogério! Aqui é o ${x.n}. Acabei de marcar pelo app: meu horário de corte é ${quando(x)} às ${hm(x.h)}. Até lá!`)}">${IC}Avisar o Rogério no WhatsApp</a><button data-a="x">Fechar</button></div>
 <p class="small" style="margin:12px 0 0">Se precisar cancelar, é só abrir o app de novo.</p></div>`;
 }
 function cli(){
@@ -264,10 +264,10 @@ function cli(){
   if(b){
     const of=b.d===0&&b.ad!=null?SL.find(m=>m>=b.ad&&m<b.h&&free(0,m)):null;
     if(of!=null)h+=`<div class="card offer"><b>Abriu vaga às ${hm(of)}!</b><br>Quer adiantar seu horário das ${hm(b.h)}?<div class="row"><button data-a="acc" data-m="${of}">Sim, quero às ${hm(of)}</button></div></div>`;
-    h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div><div>${esc(S.sv[b.s].n)} · ${brl(S.sv[b.s].p)}</div>`;
+    h+=`<div class="card mine"><div class="small">Seu horário · ${dlabel(b.d)}</div><div class="big">${hm(b.h)}</div>`;
     if(b.d===0)h+=b.ch?`<div class="tag here" style="margin-top:14px">${DOT}Você avisou que chegou. O Rogério já sabe!</div>`:`<div class="row"><button class="pri" data-a="cheg">${DOT}Cheguei na barbearia</button></div><p class="small" style="margin:6px 0 0">Toque quando chegar, pra avisar o Rogério.</p>`;
     if(b.d===0){const op=SL.filter(m=>m>=NOW&&m<b.h);if(op.length)h+=`<label style="margin-top:16px">Quer adiantar se abrir vaga? Posso a partir de:<select data-a="ad"><option value="">Não, fico no meu horário</option>${op.map(m=>`<option value="${m}"${b.ad===m?' selected':''}>${hm(m)}</option>`).join('')}</select></label>`}
-    h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)} (${S.sv[b.s].n}).`)}">${IC}Falar com o Rogério</a><button data-a="ics" data-id="${b.id}">${CAL}Salvar na agenda</button></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
+    h+=`<div class="row"><a class="btn" href="${wa(RW,`Fala, Rogério! Aqui é o ${S.me.n}. Meu horário de corte é ${quando(b)} às ${hm(b.h)}.`)}">${IC}Falar com o Rogério</a></div><div class="row"><button class="dan" data-a="mc">Cancelar horário</button></div></div>`;
   }else{
     const w=S.wait.findIndex(x=>x.w===S.me.w);
     h+=`<div class="card"><b>Está na barbearia sem horário?</b><p class="small" style="margin:4px 0 0">Avise que está aqui e o Rogério te chama na primeira vaga.</p><div class="row">${w<0?`<button data-a="wt">${DOT}Estou aqui esperando</button>`:`<span class="tag here">${DOT}Você é o ${w+1}º da fila</span><button data-a="wt">Sair da fila</button>`}</div></div>`;
@@ -277,8 +277,7 @@ function cli(){
 <div class="lab lbl">2 · Escolha o horário</div>`;
   const ls=SL.filter(m=>S.cd>0||m>=NOW);
   h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
-  h+=`<div class="lab lbl" id="svc">3 · Escolha o serviço</div><div class="chips">${S.sv.map((s,i)=>`<button data-a="sv" data-i="${i}" aria-pressed="${S.cs===i}"><span class="n">${esc(s.n)}</span><span class="p">${brl(s.p)}</span></button>`).join('')}</div><p class="small">Preços de exemplo.</p>`;
-  h+=S.sel!=null&&!b?`<button class="pri bookb" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}<small>${esc(S.sv[S.cs].n)} · ${brl(S.sv[S.cs].p)}</small></button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
+  h+=S.sel!=null&&!b?`<button class="pri bookb" id="svc" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}</button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
   if(b)h+=`<p class="small">Você já tem um horário marcado. Pra trocar, cancele o atual primeiro.</p>`;
   return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
 }
@@ -301,19 +300,19 @@ function row(d,m){
   if(x.st==='bloqueado')return `<li class="r blk" data-a="bl" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="nm2">${LOCK}${esc(x.n)}</span><span></span></li>`;
   const soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch&&x.st==='marcado';
   const st=x.st==='atendido'?'<span class="st ok ck" aria-label="Atendido">✓</span>':x.st==='faltou'?'<span class="st warn">Faltou</span>':now?`<span class="st here">${DOT}Cortando</span>`:x.ch?`<span class="st here">${DOT}Chegou</span>`:soon?'<span class="st bell">Lembrar</span>':'<span></span>';
-  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} <small>${esc(S.sv[x.s].n)}</small></span>${st}</li>`;
+  return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} <small>${esc(svn(x)||'Serviço a definir')}</small></span>${st}</li>`;
 }
 const quando=x=>x.d===0?'hoje':x.d===1?'amanhã':'pra '+dlabel(x.d);
-const lembMsg=x=>`Fala, ${x.n}! Aqui é o Rogério Barbeiro. Só passando pra lembrar que você está marcado ${quando(x)} às ${hm(x.h)} (${S.sv[x.s].n}). Te espero! Se precisar remarcar, é só me avisar por aqui.`;
+const lembMsg=x=>`Fala, ${x.n}! Aqui é o Rogério Barbeiro. Só passando pra lembrar que você está marcado ${quando(x)} às ${hm(x.h)} ${svn(x)?' ('+svn(x)+')':''}. Te espero! Se precisar remarcar, é só me avisar por aqui.`;
 function lembSheet(d){
   const L=S.b.filter(x=>x.d===d&&x.st==='marcado'&&x.w&&x.w.length>=12).sort((a,b)=>a.h-b.h);S.ls=S.ls||{};
   return `<div class="lab">Lembretes</div><h3>Lembrar quem está marcado ${d===0?'hoje':d===1?'amanhã':'na '+dlabel(d)}</h3><p class="small" style="margin:4px 0 0">Toque em <b>Enviar</b> em cada um: abre o WhatsApp com a mensagem pronta, é só apertar enviar.</p>
-<ul class="cll">${L.map(x=>`<li>${S.ls[x.id]?'<span class="st ok ck">✓</span>':`<span class="t2">${hm(x.h)}</span>`}<div><b>${esc(x.n)}</b><div class="small">${hm(x.h)} · ${esc(S.sv[x.s].n)}${S.ls[x.id]?' · lembrete enviado':''}</div></div><a class="btn${S.ls[x.id]?'':' pri'}" data-a="lsnd" data-id="${x.id}" data-d="${d}" href="${wa(x.w,lembMsg(x))}">${IC}Enviar</a></li>`).join('')||'<li class="small" style="display:block">Ninguém marcado nesse dia.</li>'}</ul>
+<ul class="cll">${L.map(x=>`<li>${S.ls[x.id]?'<span class="st ok ck">✓</span>':`<span class="t2">${hm(x.h)}</span>`}<div><b>${esc(x.n)}</b><div class="small">${hm(x.h)}${svn(x)?' · '+esc(svn(x)):''}${S.ls[x.id]?' · lembrete enviado':''}</div></div><a class="btn${S.ls[x.id]?'':' pri'}" data-a="lsnd" data-id="${x.id}" data-d="${d}" href="${wa(x.w,lembMsg(x))}">${IC}Enviar</a></li>`).join('')||'<li class="small" style="display:block">Ninguém marcado nesse dia.</li>'}</ul>
 <div class="row"><button data-a="x">Fechar</button></div>`;
 }
 function bsheet(x){
   const d=x.d,m=x.h,soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch;
-  let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(S.sv[x.s].n)}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
+  let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(svn(x)||'Serviço a definir')}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
   const c=S.cl&&S.cl[x.w];
   if(c)h+=`<p class="small" style="margin:4px 0 0">${c.fiel?'<b style="color:#B07D00">Cliente fiel</b> · ':''}Cliente desde ${c.since} · ${c.vis} cortes</p>`;
   if(x.ch&&x.st==='marcado')h+=`<span class="tag here">${DOT}Já chegou na barbearia</span>`;
@@ -381,7 +380,7 @@ document.addEventListener('click',e=>{
   case 'book':{
     if(mine()){toast('Você já tem um horário marcado.');return}
     const mm=S.sel;if(mm==null||!free(S.cd,mm)){S.sel=null;toast('Esse horário acabou de ser pego. Escolha outro.');break}
-    const nb={id:nid(),d:S.cd,h:mm,n:S.me.n,w:S.me.w,s:S.cs,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);S.sel=null;draw();window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(nb));return}
+    const nb={id:nid(),d:S.cd,h:mm,n:S.me.n,w:S.me.w,s:null,st:'marcado',v:0,at:Date.now()};S.b.push(nb);touch(S.me.n,S.me.w);S.wait=S.wait.filter(x=>x.w!==S.me.w);S.sel=null;draw();window.scrollTo({top:0,behavior:'smooth'});modal(confSheet(nb));return}
   case 'slok':
     shut();
     if(!free(S.cd,m)){toast('Esse horário acabou de ser pego. Escolha outro.');break}
