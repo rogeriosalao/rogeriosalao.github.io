@@ -154,6 +154,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .vdl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gt)}.vdl .ic{width:16px;height:16px}
 .vd p{margin:6px 0 4px;font-size:18px;font-style:italic;line-height:1.4}.vd span{font-size:13px;font-weight:600;color:var(--mute)}
 .playv{position:absolute;right:16px;top:16px;z-index:1;background:rgba(11,20,26,.75);color:#fff;border:1px solid #2A3942;font-size:14px;min-height:40px}.pv .playv{display:none}
+.t2{font-size:13px;font-weight:700;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -177,7 +178,7 @@ const EYE='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const EYEOFF='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><path d="M3 3l18 18"/></svg>';
 const STAR='<svg class="ic star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
 const SITE='https://rogeriosalao.github.io/#cliente';
-const TPL={natal:'Fala, {nome}! Aqui é o Rogério. O fim de ano tá chegando e a agenda vai encher. Como você é cliente de casa, quis te avisar antes: já quer garantir seu horário? É só marcar aqui: '+SITE,promo:'Fala, {nome}! Aqui é o Rogério. Essa semana tem promoção pros clientes de casa: Corte + barba por R$ 45,00. Marca seu horário aqui: '+SITE,livre:'Fala, {nome}! Aqui é o Rogério. '};
+const TPL={natal:'Fala, {nome}! Aqui é o Rogério Barbeiro. O fim de ano tá chegando e a agenda vai encher. Como você é cliente de casa, quis te avisar antes: já quer garantir seu horário? É só marcar aqui: '+SITE,promo:'Fala, {nome}! Aqui é o Rogério Barbeiro. Essa semana tem promoção pros clientes de casa: Corte + barba por R$ 45,00. Marca seu horário aqui: '+SITE,livre:'Fala, {nome}! Aqui é o Rogério Barbeiro. '};
 const BOOK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
 const VERSOS=[["O Senhor é o meu pastor; nada me faltará.", "Salmos 23:1"], ["Tudo posso naquele que me fortalece.", "Filipenses 4:13"], ["Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.", "Salmos 37:5"], ["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.", "1 Pedro 5:7"], ["Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.", "Salmos 118:24"], ["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", "Mateus 11:28"], ["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", "Provérbios 3:5"], ["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", "Salmos 46:1"], ["Alegrai-vos sempre no Senhor; outra vez digo: alegrai-vos.", "Filipenses 4:4"], ["Buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.", "Mateus 6:33"], ["Em tudo dai graças.", "1 Tessalonicenses 5:18"], ["O choro pode durar uma noite, mas a alegria vem pela manhã.", "Salmos 30:5"], ["Eu sou o caminho, e a verdade, e a vida.", "João 14:6"], ["Todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.", "Romanos 8:28"], ["Se Deus é por nós, quem será contra nós?", "Romanos 8:31"], ["Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.", "Salmos 119:105"], ["Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.", "Josué 1:9"], ["Bem-aventurados os pacificadores, porque eles serão chamados filhos de Deus.", "Mateus 5:9"], ["A resposta branda desvia o furor.", "Provérbios 15:1"], ["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", "João 3:16"], ["Até aqui nos ajudou o Senhor.", "1 Samuel 7:12"], ["Aquietai-vos e sabei que eu sou Deus.", "Salmos 46:10"], ["O Senhor é a minha luz e a minha salvação; a quem temerei?", "Salmos 27:1"], ["Deleita-te também no Senhor, e ele te concederá o que deseja o teu coração.", "Salmos 37:4"], ["Os que esperam no Senhor renovarão as suas forças.", "Isaías 40:31"], ["Não temas, porque eu sou contigo.", "Isaías 41:10"], ["Eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal.", "Jeremias 29:11"], ["As suas misericórdias não têm fim; novas são cada manhã; grande é a tua fidelidade.", "Lamentações 3:22-23"], ["Deixo-vos a paz, a minha paz vos dou.", "João 14:27"], ["No mundo tereis aflições, mas tende bom ânimo; eu venci o mundo.", "João 16:33"], ["Vós sois a luz do mundo.", "Mateus 5:14"], ["Pedi, e dar-se-vos-á; buscai e encontrareis; batei, e abrir-se-vos-á.", "Mateus 7:7"], ["Eis que eu estou convosco todos os dias, até à consumação dos séculos.", "Mateus 28:20"], ["Amarás o teu próximo como a ti mesmo.", "Mateus 22:39"], ["O fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.", "Gálatas 5:22-23"], ["Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus pela oração e súplica, com ação de graças.", "Filipenses 4:6"], ["Tudo quanto fizerdes, fazei-o de todo o coração, como ao Senhor.", "Colossenses 3:23"], ["Deus não nos deu o espírito de temor, mas de fortaleza, e de amor, e de moderação.", "2 Timóteo 1:7"], ["Jesus Cristo é o mesmo ontem, e hoje, e eternamente.", "Hebreus 13:8"], ["Deus é amor.", "1 João 4:8"]];
 const vdia=()=>{const d=new Date(),k=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);let x=(k*2654435761)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return VERSOS[(x>>>0)%VERSOS.length]};
@@ -278,6 +279,14 @@ function row(d,m){
   const st=x.st==='atendido'?'<span class="st ok ck" aria-label="Atendido">✓</span>':x.st==='faltou'?'<span class="st warn">Faltou</span>':now?`<span class="st here">${DOT}Cortando</span>`:x.ch?`<span class="st here">${DOT}Chegou</span>`:soon?'<span class="st bell">Lembrar</span>':'<span></span>';
   return `<li class="r${past?' past':''}${now?' now':''}" data-a="rw" data-id="${x.id}" role="button" tabindex="0"><span class="t">${hm(m)}</span><span class="who"><b>${esc(x.n)}</b>${fiel(x.w)?STAR:''} <small>${esc(S.sv[x.s].n)}</small></span>${st}</li>`;
 }
+const quando=x=>x.d===0?'hoje':x.d===1?'amanhã':'pra '+dlabel(x.d);
+const lembMsg=x=>`Fala, ${x.n}! Aqui é o Rogério Barbeiro. Só passando pra lembrar que você está marcado ${quando(x)} às ${hm(x.h)} (${S.sv[x.s].n}). Te espero! Se precisar remarcar, é só me avisar por aqui.`;
+function lembSheet(d){
+  const L=S.b.filter(x=>x.d===d&&x.st==='marcado'&&x.w&&x.w.length>=12).sort((a,b)=>a.h-b.h);S.ls=S.ls||{};
+  return `<div class="lab">Lembretes</div><h3>Lembrar quem está marcado ${d===0?'hoje':d===1?'amanhã':'na '+dlabel(d)}</h3><p class="small" style="margin:4px 0 0">Toque em <b>Enviar</b> em cada um: abre o WhatsApp com a mensagem pronta, é só apertar enviar.</p>
+<ul class="cll">${L.map(x=>`<li>${S.ls[x.id]?'<span class="st ok ck">✓</span>':`<span class="t2">${hm(x.h)}</span>`}<div><b>${esc(x.n)}</b><div class="small">${hm(x.h)} · ${esc(S.sv[x.s].n)}${S.ls[x.id]?' · lembrete enviado':''}</div></div><a class="btn${S.ls[x.id]?'':' pri'}" data-a="lsnd" data-id="${x.id}" data-d="${d}" href="${wa(x.w,lembMsg(x))}">${IC}Enviar</a></li>`).join('')||'<li class="small" style="display:block">Ninguém marcado nesse dia.</li>'}</ul>
+<div class="row"><button data-a="x">Fechar</button></div>`;
+}
 function bsheet(x){
   const d=x.d,m=x.h,soon=d===0&&m>NOW&&m<=NOW+30&&!x.ch;
   let h=`<div class="lab">${cap(dlabel(d))} · ${hm(m)}</div><h3>${esc(x.n)}</h3><p class="small" style="margin:0">${esc(S.sv[x.s].n)}${x.st==='atendido'?' · '+brl(x.v):''}</p>`;
@@ -285,9 +294,7 @@ function bsheet(x){
   if(c)h+=`<p class="small" style="margin:4px 0 0">${c.fiel?'<b style="color:#B07D00">Cliente fiel</b> · ':''}Cliente desde ${c.since} · ${c.vis} cortes</p>`;
   if(x.ch&&x.st==='marcado')h+=`<span class="tag here">${DOT}Já chegou na barbearia</span>`;
   if(c)h+=`<div class="row"><button class="fbtn${c.fiel?' on':''}" data-a="fiel" data-w="${x.w}" data-id="${x.id}">${STAR}${c.fiel?'Tirar selo de cliente fiel':'Marcar como cliente fiel'}</button></div>`;
-  h+=`<div class="row"><a class="btn" href="${wa(x.w,`Fala, ${x.n}!`)}">${IC}Chamar no WhatsApp</a>`;
-  if(soon&&x.st==='marcado')h+=`<a class="btn" href="${wa(x.w,`Fala, ${x.n}! Passando pra lembrar do seu horário hoje às ${hm(m)} no Rogério Salão. Confirma que vem? Se precisar cancelar, é só avisar.`)}">${IC}Enviar lembrete</a>`;
-  h+='</div>';
+  h+=x.st==='marcado'?`<div class="row"><a class="btn${soon?' pri':''}" href="${wa(x.w,lembMsg(x))}">${IC}Enviar lembrete do horário</a></div>`:`<div class="row"><a class="btn" href="${wa(x.w,`Fala, ${x.n}!`)}">${IC}Chamar no WhatsApp</a></div>`;
   if(x.st==='marcado')h+=`<div class="row">${d===0?`<button class="pri" data-a="ok" data-id="${x.id}">Atendido</button>`:''}${d===0&&m<=NOW?`<button data-a="ft" data-id="${x.id}">Faltou</button>`:''}<button class="dan" data-a="cc" data-id="${x.id}">Cancelar horário</button></div>`;
   return h+'<div class="row"><button data-a="x">Fechar</button></div>';
 }
@@ -320,7 +327,7 @@ function msgSheet(){
 function pan(){
   if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form><p class="small">Senha da demonstração: 1234</p></div>`;
   const d=S.pd;
-  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb"><button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
+  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar todos</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
     (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
     `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
 }
@@ -365,6 +372,8 @@ document.addEventListener('click',e=>{
   case 'ccok':bk.st='cancelado';shut();toast('Horário liberado.');break;
   case 'rw':modal(bsheet(bk));return;
   case 'cls':modal(clSheet());return;
+  case 'lemb':modal(lembSheet(d));return;
+  case 'lsnd':S.ls=S.ls||{};S.ls[id]=true;save();setTimeout(()=>modal(lembSheet(d)),500);return;
   case 'clf':S.clf=t.dataset.v==='1';save();modal(clSheet());return;
   case 'fiel':{const c=S.cl[t.dataset.w];if(c){c.fiel=!c.fiel;toast(c.fiel?`${c.n} agora é cliente fiel ⭐`:`Selo tirado de ${c.n}.`)}draw();modal(t.dataset.r==='cl'?clSheet():bsheet(bk));return}
   case 'msg':if(!S.mt){S.tk='natal';S.mt=TPL.natal}modal(msgSheet());return;
