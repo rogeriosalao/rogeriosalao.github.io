@@ -2,10 +2,10 @@
   "name": "Rogério Salão",
   "short_name": "Rogério Salão",
   "description": "Agende seu horário no Rogério Salão.",
-  "start_url": "./#cliente",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EFEAE2",
+  "background_color": "#F7F8FA",
   "theme_color": "#0B141A",
   "lang": "pt-BR",
   "icons": [

@@ -57,7 +57,7 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .demo b{color:#111B21}
 </style>
 <header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
-<div class="seg" role="group" aria-label="Escolher tela"><button data-a="view" data-v="c" aria-pressed="true">App do cliente</button><button data-a="view" data-v="p" aria-pressed="false">Painel do Rogério</button></div></div></header>
+</div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
 <style>
@@ -153,6 +153,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .vd{background:#fff;border:1px solid #E9EDEF;border-left:4px solid var(--green);border-radius:12px;padding:14px 16px;margin:12px 0 14px;box-shadow:0 1px 2px rgba(11,20,26,.08)}
 .vdl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gt)}.vdl .ic{width:16px;height:16px}
 .vd p{margin:6px 0 4px;font-size:18px;font-style:italic;line-height:1.4}.vd span{font-size:13px;font-weight:600;color:var(--mute)}
+.playv{position:absolute;right:16px;top:16px;z-index:1;background:rgba(11,20,26,.75);color:#fff;border:1px solid #2A3942;font-size:14px;min-height:40px}.pv .playv{display:none}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -321,7 +322,7 @@ function pan(){
   const d=S.pd;
   return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb"><button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
     (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${SL.map(m=>row(d,m)).join('')}</ul>`:FECH)+
-    `<div class="res"><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
+    `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button>${S.eye?caixa():''}</div>`;
 }
 function draw(){
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
@@ -404,8 +405,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();else if(e.key==='Enter'&&e.target.matches('li[data-a]'))e.target.click()});
 {const vs=[...document.querySelectorAll('.bgv')];
 const go=v=>{try{v.muted=true;const p=v.play();if(p)p.catch(()=>{})}catch(e){}};
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs[0].removeAttribute('autoplay');vs[0].pause()}
-else{
+const start=()=>{
   go(vs[0]);
   const kick=()=>{const v=vs.find(x=>x.classList.contains('on'));if(v&&v.paused)go(v)};
   document.addEventListener('touchstart',kick,{passive:true});document.addEventListener('click',kick);
@@ -414,7 +414,10 @@ else{
   vs.forEach((v,i)=>v.addEventListener('ended',()=>{const n=vs[(i+1)%vs.length];if(n.preload==='none'){n.preload='auto';n.load()}try{n.currentTime=0}catch(e){}go(n);n.classList.add('on');v.classList.remove('on');setTimeout(()=>{if(n.paused||n.currentTime<0.2){n.classList.remove('on');v.classList.add('on');try{v.currentTime=0}catch(e){}go(v)}},3500)}))
   let last=-1,tries=0;
   setInterval(()=>{if(document.hidden||document.body.classList.contains('pv'))return;const v=vs.find(x=>x.classList.contains('on'));if(!v||v.ended)return;if(v.paused){if(tries<6){tries++;go(v)}}else if(v.currentTime===last&&v.readyState>=3){if(tries<6){tries++;go(v)}}else tries=0;last=v.currentTime},2500);
-}}
+};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){vs[0].removeAttribute('autoplay');vs[0].pause();const pb=document.createElement('button');pb.className='playv';pb.type='button';pb.textContent='▶ Ver vídeo';pb.onclick=()=>{pb.remove();start()};document.querySelector('header').appendChild(pb)}
+else start();
+}
 const fromHash=()=>{if(location.hash==='#painel')S.view='p';else if(location.hash==='#cliente')S.view='c'};fromHash();
 addEventListener('hashchange',()=>{fromHash();draw()});
 if(OFF)$('#dn').textContent=' Hoje é segunda, dia de folga, então a demonstração trata terça-feira como se fosse hoje.';
