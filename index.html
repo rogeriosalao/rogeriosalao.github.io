@@ -161,9 +161,9 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .grid button.sel,.grid button.sel:hover{background:var(--gd);border-color:var(--gd);color:#fff}.grid button.sel .st{color:#fff}
 .bookb{width:100%;flex-direction:column;gap:2px;margin-top:18px;padding:14px 20px;font-size:18px}.bookb small{font-size:14px;font-weight:500;opacity:.9}
 .dtabs button{flex-direction:column;gap:1px;line-height:1.15;min-height:52px;padding:6px 8px}.dtabs small{font-size:12px;font-weight:500;opacity:.75}
-.pix{background:#F0FBF3;border:1px solid #C7EBD2;border-radius:12px;padding:12px 14px;margin:12px 0;text-align:left}
-.pixh{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--gt);margin-bottom:6px}.pixh .ic{width:18px;height:18px}
-.pixr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}.pixr span{color:var(--mute)}.pixr b{text-align:right}
+.pixc{margin-top:22px}
+.pixh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pixh .ic{width:28px;height:28px;color:var(--gd);flex:none}.pixh b{display:block;font-size:18px}.pixh span{display:block;font-size:14px;color:var(--mute)}
+.pixk{background:#F0FBF3;border:1px dashed #9DE3B0;border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}.pixk span{display:block;font-size:12px;color:var(--mute)}.pixk b{display:block;font-size:22px;letter-spacing:.5px;margin:2px 0;white-space:nowrap}.pixk small{display:block;font-size:13px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -196,7 +196,7 @@ const CAL='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const PIX={chave:'61.419.079/0001-84',copia:'61419079000184',nome:'Rogério de Oliveira Souza',banco:'Santander'};
 const PIXI='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l4.2 4.2-4.2 4.2-4.2-4.2zM12 13.1l4.2 4.2-4.2 4.2-4.2-4.2zM2.5 12l4.2-4.2 4.2 4.2-4.2 4.2zM13.1 12l4.2-4.2 4.2 4.2-4.2 4.2z"/></svg>';
 const compMsg=()=>{const b=S.me&&S.b.filter(x=>x.w===S.me.w&&x.d===0&&(x.st==='marcado'||x.st==='atendido')).sort((a,c)=>c.h-a.h)[0];return b?`Fala, Rogério! Aqui é o ${b.n}. Fiz o Pix${b.st==='atendido'&&b.v?' de '+brl(b.v):''} do meu ${(svn(b)||'corte').toLowerCase()} de hoje (${hm(b.h)}). Segue o comprovante:`:`Fala, Rogério!${S.me?` Aqui é o ${S.me.n}.`:''} Fiz o Pix do meu corte. Segue o comprovante:`};
-const pixBox=()=>`<div class="pix"><div class="pixh">${PIXI}Pagamento por Pix <span style="font-weight:500;color:var(--mute)">· depois do corte</span></div><div class="pixr"><span>Chave (CNPJ)</span><b>${PIX.chave}</b></div><div class="pixr"><span>Nome</span><b>${PIX.nome}</b></div><div class="pixr"><span>Banco</span><b>${PIX.banco}</b></div><button class="pri" data-a="pix" style="width:100%;margin-top:10px">Copiar chave Pix</button><a class="btn" href="${wa(RW,compMsg())}" style="width:100%;margin-top:8px;background:#fff">${IC}Enviar comprovante no WhatsApp</a><p class="small" style="margin:8px 0 0">O pagamento é feito depois do corte. Pagou? Toque no botão acima: abre o WhatsApp do Rogério com a mensagem pronta, é só anexar o print do comprovante (no clipe) e enviar.</p></div>`;
+const pixBox=()=>`<div class="card pixc"><div class="pixh">${PIXI}<div><b>Pague com Pix</b><span>O pagamento é feito depois do corte.</span></div></div><div class="pixk"><span>Chave Pix (CNPJ)</span><b>${PIX.chave}</b><small>${PIX.nome} · ${PIX.banco}</small></div><div class="col"><button class="pri" data-a="pix">Copiar chave Pix</button><a class="btn" href="${wa(RW,compMsg())}">${IC}Enviar comprovante</a></div><p class="small" style="margin:10px 0 0;text-align:center">Pagou? Toque em <b>Enviar comprovante</b> e anexe o print pelo clipe do WhatsApp.</p></div>`;
 const svn=x=>x&&x.s!=null&&S.sv[x.s]?S.sv[x.s].n:'';
 const DOT='<i class="dot" aria-hidden="true"></i>';
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -242,7 +242,7 @@ function modal(h,cls){const b=$('#modb');b.className='box '+(cls||'');b.innerHTM
 const shut=()=>{$('#mod').hidden=true};
 
 function info(){return `<div class="card info"><div class="lab" style="margin-bottom:6px">Visite</div><h3 style="font-size:24px;margin-bottom:12px">Rogério Salão</h3><div class="duo"><img src="ferramentas.jpg" width="640" height="640" alt="Navalha, pincel de barbear, tesoura e pente sobre bancada de madeira" loading="lazy"><img src="degrade.jpg" width="640" height="640" alt="Barbeiro fazendo o acabamento de um degradê na nuca do cliente" loading="lazy"></div>
-<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>${pixBox()}
+<p>Rua Joaquim Francisco Ceia, Lote 8, Quadra 12</p><p>Terça a domingo, das 8h às 19h · segunda fechado</p><p>WhatsApp: (32) 99143-4090 <span class="small">(número de teste)</span></p>
 <div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,S.me?`Fala, Rogério! Aqui é o ${S.me.n}.`:'Fala, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
 
 function days(sel,a,ao){
@@ -278,6 +278,7 @@ function cli(){
   const ls=SL.filter(m=>S.cd>0||m>=NOW);
   h+=!open(S.cd)?FECH:(ls.length?`<div class="leg"><span>${DOT}Livre: toque pra escolher</span><span>${LOCK}Ocupado</span></div><div class="grid">${ls.map(m=>free(S.cd,m)?`<button data-a="sl" data-m="${m}" class="${S.sel===m?'sel':''}" aria-pressed="${S.sel===m}" aria-label="${hm(m)} livre"><span class="hr">${hm(m)}</span><span class="st">${S.sel===m?'✓ Escolhido':DOT+'Livre'}</span></button>`:`<button class="off" disabled aria-label="${hm(m)} ocupado"><span class="hr">${hm(m)}</span><span class="st">${LOCK}Ocupado</span></button>`).join('')}</div>`:'<p>Não há mais horários hoje. Escolha outro dia.</p>');
   h+=S.sel!=null&&!b?`<button class="pri bookb" id="svc" data-a="book">Marcar ${dlabel(S.cd)} às ${hm(S.sel)}</button>`:(!b?'<p class="small" style="text-align:center;margin-top:16px">Escolha um horário livre pra continuar.</p>':'');
+  h+=pixBox();
   if(b)h+=`<p class="small">Você já tem um horário marcado. Pra trocar, cancele o atual primeiro.</p>`;
   return h+info()+`<div class="row small">Não é você? <button data-a="out">Trocar de pessoa</button></div>`;
 }
