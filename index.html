@@ -160,6 +160,7 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .col{display:grid;gap:8px}.col .btn,.col button{width:100%}
 .grid button.sel,.grid button.sel:hover{background:var(--gd);border-color:var(--gd);color:#fff}.grid button.sel .st{color:#fff}
 .bookb{width:100%;flex-direction:column;gap:2px;margin-top:18px;padding:14px 20px;font-size:18px}.bookb small{font-size:14px;font-weight:500;opacity:.9}
+.dtabs button{flex-direction:column;gap:1px;line-height:1.15;min-height:52px;padding:6px 8px}.dtabs small{font-size:12px;font-weight:500;opacity:.75}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#3B4A54;color:#fff;font-weight:500;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #toast[hidden]{display:none}
 </style>
@@ -237,7 +238,8 @@ function info(){return `<div class="card info"><div class="lab" style="margin-bo
 <div class="row"><a class="btn out" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Rua Joaquim Francisco Ceia')}">Como chegar</a><a class="btn pri" href="${wa(RW,S.me?`Fala, Rogério! Aqui é o ${S.me.n}.`:'Fala, Rogério!')}">${IC}Falar no WhatsApp</a></div></div>`}
 
 function days(sel,a,ao){
-  return `<div class="tabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}</button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">${a==='cd'?'Outro dia':'Próximos dias'}</button></div>`+
+  const dm=d=>{const x=dt(d);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
+  return `<div class="tabs dtabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}<small>${dm(d)}</small></button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">${a==='cd'?'Outro dia':'Próximos dias'}<small>${sel>=2?dm(sel):'escolher'}</small></button></div>`+
   (sel>=2?`<div class="dchips">${LATER.map(d=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${dshort(d)}</button>`).join('')}</div>`:'');
 }
 
