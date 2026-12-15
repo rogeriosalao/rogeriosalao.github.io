@@ -71,7 +71,7 @@ header .sub{font-size:18px;opacity:.8;margin-top:14px}
 .stat small{display:block;font-size:12px;font-weight:600;margin-top:2px}.stat small.up{color:#0F7A3E}.stat small.dn{color:#C0392B}
 .mesl{list-style:none;padding:0;margin:14px 0 0}.mesl li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #E9EDEF}.mesl li span{color:var(--mute)}.mesl li b{text-align:right}
 </style>
-<header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div>
+<header><video class="bgv on" src="corte.mp4" poster="hero.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video><video class="bgv b2" src="barba.mp4" poster="hero.jpg" muted playsinline preload="none" aria-hidden="true"></video><div class="wrap"><h1>Rogério<br><span>Salão</span></h1><div class="sub">Terça a domingo · 8h às 19h</div><div class="pvtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Painel do Rogério</b> · só você tem acesso</span></div>
 </div></header>
 <div class="demo"><div class="wrap">Demonstração com clientes e preços fictícios. O relógio está parado em <b>11:40</b> de hoje pra você ver o dia funcionando.<span id="dn"></span></div></div>
 
@@ -154,7 +154,18 @@ form input,.mod input,.mod select,select{width:100%;padding:12px 14px;border:1px
 .r.now{background:#F0FBF3}.r.now .t{color:var(--gt)}
 .st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap}
 .st.ok{background:#E7F6EC;color:#0A6B45}.st.warn{background:#FDE8E4;color:var(--red)}.st.here{background:var(--tint);color:#0A3D2E}.st.here .dot{width:8px;height:8px;margin-right:5px;box-shadow:none}.st.bell{background:#FFE033;color:#2E2400}
-.pv header{min-height:0!important;padding:14px 0 12px}.pv header h1{font-size:28px;margin-top:0}.pv header h1 br{display:none}.pv header h1 span::before{content:" "}.pv header .sub,.pv header .lab,.pv .bgv,.pv .demo{display:none}.pv header .seg{margin-top:10px}.pv header::before{background:#0B141A}.pv main{padding-top:10px}
+.pv header{min-height:0!important;padding:14px 0 12px}.pv header h1{font-size:28px;margin-top:0}.pv header h1 br{display:none}.pv header h1 span::before{content:" "}.pv header .sub,.pv header .lab,.pv .bgv,.pv .demo{display:none}.pv header .seg{margin-top:10px}.pv header::before{background:linear-gradient(135deg,#0B3D2E,#075E54)}
+.pvtag{display:none}
+.pv .pvtag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#E9EDEF;border-radius:14px;padding:4px 12px 4px 10px;font-size:13px;max-width:100%;line-height:1.3}
+.pv .pvtag svg{width:15px;height:15px;flex:none;color:#25D366}
+.pv .pvtag b{color:#fff}
+.dtabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dtabs button{white-space:nowrap;padding:6px 4px;font-size:15px}
+.dtit{font-size:18px;font-weight:700;margin:16px 0 10px;color:var(--ink)}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
+.acts .side{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 4px;font-size:13px;line-height:1.15;white-space:normal;text-align:center;border-radius:14px;position:relative}
+.acts .side .ic{width:20px;height:20px}
+.acts .side b{position:absolute;top:6px;right:8px}.pv main{padding-top:10px}
 .st.ck{width:26px;height:26px;padding:0;justify-content:center;font-size:15px;background:#1DAA61;color:#fff}
 .dhb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .cb .star{color:#F5B400;width:16px;height:16px}
@@ -297,7 +308,7 @@ function info(){return `<div class="card info"><div class="lab" style="margin-bo
 
 function days(sel,a,ao){
   const dm=d=>{const x=dt(d);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
-  return `<div class="tabs dtabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}<small>${dm(d)}</small></button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">${a==='cd'?'Outro dia':'Próximos dias'}<small>${sel>=2?dm(sel):'escolher'}</small></button></div>`+
+  return `<div class="tabs dtabs">${[['Hoje',0],['Amanhã',1]].map(([t,d])=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${t}<small>${dm(d)}</small></button>`).join('')}<button data-a="${ao}" aria-pressed="${sel>=2}">Outro dia<small>${sel>=2?dm(sel):'escolher'}</small></button></div>`+
   (sel>=2?`<div class="dchips">${LATER.map(d=>`<button data-a="${a}" data-d="${d}" aria-pressed="${sel===d}">${dshort(d)}</button>`).join('')}</div>`:'');
 }
 
@@ -339,7 +350,7 @@ function cands(m){
     ...S.b.filter(x=>x.d===0&&x.st==='marcado'&&x.ad!=null&&x.ad<=m&&x.h>m).sort((a,b)=>a.at-b.at).map(x=>({k:'b',id:x.id,n:x.n,w:x.w,h:x.h,ad:x.ad,ch:x.ch}))];
 }
 const nextFree=()=>slotsFor(0).find(v=>v>=NOW&&free(0,v));
-function encBtn(){const m=nextFree();if(m==null)return '';const n=cands(m).length;return `<button class="side" data-a="enco">Encaixe${n?`<b>${n}</b>`:''}</button>`}
+function encBtn(){const m=nextFree();if(m==null)return '';const n=cands(m).length;return `<button class="side" data-a="enco"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Encaixe${n?`<b>${n}</b>`:''}</button>`}
 function encSheet(){
   const m=nextFree();
   if(m==null)return `<div class="lab">Encaixe</div><h3>Sem vaga livre hoje</h3><div class="row"><button data-a="x">Fechar</button></div>`;
@@ -427,7 +438,7 @@ function pan(){
   if(!S.pin)return `<div class="card"><h2 class="hi">Painel do Rogério</h2><p>Digite sua senha.</p><form id="pin"><input name="p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="Senha"><button class="pri" style="width:100%">Entrar</button></form>${REAL?'':'<p class="small">Senha da demonstração: 1234</p>'}</div>`;
   if(REAL&&!S.ld)return '<p class="small" style="text-align:center;margin:30px 0">Carregando a agenda…</p>';
   const d=S.pd;
-  return days(d,'pd','pdo')+`<div class="dh"><span class="small">${cap(dayName(d))}</span><span class="dhb">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar todos</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</span></div>`+
+  return days(d,'pd','pdo')+`<h2 class="dtit">${cap(dayName(d))}</h2><div class="acts">${open(d)&&S.b.some(x=>x.d===d&&x.st==='marcado')?`<button class="side" data-a="lemb" data-d="${d}">${IC}Lembrar</button>`:''}<button class="side cb" data-a="cls">${STAR}Clientes</button>${d===0?encBtn():''}</div>`+
     (open(d)?`<p class="small" style="margin:4px 0 10px">Toque num horário pra ver as opções.</p><ul class="ag">${[...new Set([...slotsFor(d),...S.b.filter(x=>x.d===d&&x.st!=='cancelado').map(x=>x.h)])].sort((a,b)=>a-b).map(m=>row(d,m)).join('')}</ul>`:fech())+
     `<div class="res"><a class="small" href="#cliente" style="display:inline-block;margin-bottom:8px">Ver o app como o cliente vê</a><br><button class="eyeb" data-a="eye" aria-expanded="${S.eye}">${S.eye?EYEOFF:EYE}<span>${S.eye?'Esconder':'Resumo do dia'}</span></button> <button class="eyeb" data-a="mes">${CAL}<span>Resumo do mês</span></button>${REAL?` <button class="eyeb" data-a="aj">${GEAR}<span>Ajustes</span></button>`:''}${S.eye?caixa():''}</div>`+
     (REAL?(()=>{const hd=horaDia(d),e=espD(d);return `<div class="card hdc"><div><div class="lab">Horário ${d===0?'de hoje':'de '+dayName(d)}</div><b>${hd?`${hm(hd[0])} às ${hm(hd[1])}`:'Fechado'}</b>${e?'<span class="small"> · só neste dia</span>':''}</div><button class="pri" data-a="hd" data-d="${d}">Mudar</button></div>`})():'');
